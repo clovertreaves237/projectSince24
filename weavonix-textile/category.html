@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and menu come from js/layout.js (edit them there, once) -->
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main">
+        <nav class="container breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+            <a href="Products.html">Products</a> <span aria-hidden="true">/</span>
+            <span id="crumb-current" aria-current="page">Category</span>
+        </nav>
+
+        <section class="category-hero" id="category-hero"></section>
+
+        <section class="section" id="shop">
+            <div class="container">
+                <form class="shop-controls" id="shop-controls" role="search">
+                    <div class="shop-controls__search">
+                        <label for="shop-search">Search this category</label>
+                        <input type="search" id="shop-search" placeholder="Search…" autocomplete="off">
+                    </div>
+                    <div class="shop-controls__sort">
+                        <label for="shop-sort">Sort by</label>
+                        <select id="shop-sort">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: low to high</option>
+                            <option value="price-desc">Price: high to low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                </form>
+                <div class="chips" id="shop-types" role="group" aria-label="Filter by type"></div>
+                <p class="shop-note" id="shop-price-note" hidden>Prices are being added. You can still add items to your cart: we confirm prices with you on WhatsApp before you pay.</p>
+                <p class="shop-status" id="shop-status" aria-live="polite"></p>
+                <div class="product-grid" id="product-grid"></div>
+                <noscript><p class="empty-state">Turn on JavaScript to browse and order products.</p></noscript>
+            </div>
+        </section>
+
+        <section class="container section" id="category-missing" hidden>
+            <div class="empty-state">
+                <p>We couldn’t find that category. Choose one below or browse all products.</p>
+                <a class="btn btn--accent" href="Products.html">Browse all products</a>
+            </div>
+        </section>
+
+        <section class="section section--mist" aria-labelledby="all-cats">
+            <div class="container">
+                <h2 class="section-title" id="all-cats">All Categories</h2>
+                <ul class="category-nav">
+                    <li><a href="category.html?c=bath">Bath</a></li>
+                    <li><a href="category.html?c=bed">Bed</a></li>
+                    <li><a href="category.html?c=incontinence-care">Incontinence Care</a></li>
+                    <li><a href="category.html?c=laundry-cleaning">Laundry &amp; Cleaning Supplies</a></li>
+                    <li><a href="category.html?c=linen-management">Linen Management</a></li>
+                    <li><a href="category.html?c=patient-apparel">Patient Apparel</a></li>
+                    <li><a href="category.html?c=pediatric-care">Pediatric Care</a></li>
+                    <li><a href="category.html?c=privacy-curtains">Privacy Curtains</a></li>
+                    <li><a href="category.html?c=staff-apparel">Staff Apparel</a></li>
+                    <li><a href="category.html?c=surgical">Surgical</a></li>
+                    <li><a href="category.html?c=window-treatments">Window Treatments &amp; Decor</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <dialog class="quick-view" id="quick-view" aria-labelledby="qv-title">
+            <button type="button" class="qv__close" aria-label="Close quick view">×</button>
+            <div class="qv__content"></div>
+        </dialog>
+    </main>
+
+    <!-- Footer comes from js/layout.js -->
+    <div data-layout="footer"></div>
+    <script src="js/products.js"></script>
+    <script src="js/category.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>

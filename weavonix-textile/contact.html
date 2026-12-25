@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and menu come from js/layout.js (edit them there, once) -->
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main">
+        <section class="page-hero">
+            <h1>Contact Us</h1>
+        </section>
+
+        <section class="section">
+            <div class="container contact-layout">
+                <div class="panel contact-details">
+                    <h2>Get in touch</h2>
+                    <p>Ask about products, prices or a free quote.</p>
+                    <dl>
+                        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/237621386380">+237 621 386 380</a></dd></div>
+                        <div><dt>Email</dt><dd><a href="mailto:nestybrown80@gmail.com">weavonixtextile@gmail.com</a></dd></div>
+                        <div><dt>Address</dt><dd>Molyko, Buea<br>South West Region, Cameroon</dd></div>
+                        <div><dt>Opening hours</dt><dd>Open every day</dd></div>
+                    </dl>
+                </div>
+
+                <form class="panel" id="contact-form" novalidate>
+                    <h2>Send a message</h2>
+                    <div class="field">
+                        <label for="ct-name">Your name</label>
+                        <input type="text" id="ct-name" autocomplete="name" aria-describedby="ct-name-error" required>
+                        <p class="field__error" id="ct-name-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="ct-contact">Email or phone</label>
+                        <input type="text" id="ct-contact" autocomplete="email" aria-describedby="ct-contact-error" required>
+                        <p class="field__error" id="ct-contact-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="ct-subject">Subject <span class="optional">(optional)</span></label>
+                        <input type="text" id="ct-subject" maxlength="120" placeholder="e.g. Free quote for towels">
+                    </div>
+                    <div class="field">
+                        <label for="ct-message">Message</label>
+                        <textarea id="ct-message" rows="5" aria-describedby="ct-message-error" required></textarea>
+                        <p class="field__error" id="ct-message-error"></p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--accent btn--whatsapp" value="whatsapp">Send on WhatsApp</button>
+                        <button type="submit" class="btn" value="email">Send by email</button>
+                    </div>
+                    <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer comes from js/layout.js -->
+    <div data-layout="footer"></div>
+    <script src="js/contact.js"></script>
+</body>
+</html>

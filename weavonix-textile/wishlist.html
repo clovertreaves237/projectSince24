@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and menu come from js/layout.js (edit them there, once) -->
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main">
+        <section class="container page-intro">
+            <h1>Your Wishlist</h1>
+            <p>Products you save are kept in this browser.</p>
+        </section>
+        <section class="container section-tight" id="wishlist-root" aria-live="polite">
+            <noscript><p class="empty-state">Turn on JavaScript to use the wishlist.</p></noscript>
+        </section>
+    </main>
+
+    <!-- Footer comes from js/layout.js -->
+    <div data-layout="footer"></div>
+    <script src="js/products.js"></script>
+    <script src="js/wishlist.js"></script>
+</body>
+</html>

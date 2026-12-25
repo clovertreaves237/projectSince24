@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <main class="auth">
+        <aside class="auth__visual" aria-hidden="true">
+            <img src="img/bathtowel.jpg" alt="">
+            <div class="auth__visual-text">
+                <p class="tag tag--light">Weavonix Textile</p>
+                <p class="auth__quote">Soft, breathable and durable: 100% cotton.</p>
+            </div>
+        </aside>
+
+        <section class="auth__panel">
+            <!-- Logo comes from js/layout.js -->
+            <script src="js/layout.js" data-layout="auth"></script>
+
+            <!-- Accounts need a server, which the site does not have yet.
+                 The form checks the fields and explains this; nothing is sent. -->
+            <p class="auth__notice"><strong>Accounts are coming soon.</strong> You can already shop and order on WhatsApp without an account.</p>
+
+            <form class="auth__form" id="auth-form" data-auth="register" novalidate>
+                <h1>Register</h1>
+                <p class="auth__sub">Create your Weavonix Textile account.</p>
+
+                <div class="db-row">
+                    <div class="field">
+                        <label for="first-name">First name</label>
+                        <input type="text" id="first-name" autocomplete="given-name" aria-describedby="first-name-error" required>
+                        <p class="field__error" id="first-name-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="last-name">Last name</label>
+                        <input type="text" id="last-name" autocomplete="family-name" aria-describedby="last-name-error" required>
+                        <p class="field__error" id="last-name-error"></p>
+                    </div>
+                </div>
+                <div class="db-row">
+                    <div class="field">
+                        <label for="country">Country <span class="optional">(optional)</span></label>
+                        <input type="text" id="country" autocomplete="country-name">
+                    </div>
+                    <div class="field">
+                        <label for="city">City <span class="optional">(optional)</span></label>
+                        <input type="text" id="city" autocomplete="address-level2">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" autocomplete="email" aria-describedby="email-error" required>
+                    <p class="field__error" id="email-error"></p>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password">
+                        <input type="password" id="password" autocomplete="new-password" aria-describedby="password-hint password-error" required>
+                        <button type="button" class="password__toggle" aria-controls="password" aria-pressed="false">Show</button>
+                    </div>
+                    <p class="form-hint" id="password-hint">At least 8 characters.</p>
+                    <p class="field__error" id="password-error"></p>
+                </div>
+                <fieldset class="field">
+                    <legend>Gender <span class="optional">(optional)</span></legend>
+                    <div class="radio-row">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="custom"> Custom</label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn--accent btn--block">Create account</button>
+                <p class="form-status auth__status" id="auth-status" role="status" aria-live="polite"></p>
+
+                <p class="auth-switch">Already have an account? <a href="signin.html">Login</a></p>
+                <p class="auth__back"><a href="index.html">← Back to the shop</a></p>
+            </form>
+        </section>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>

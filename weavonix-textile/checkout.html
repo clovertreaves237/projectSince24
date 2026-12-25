@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Map (Leaflet 1.9.4, open source). Needs internet; without it the place list still works. -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+    <!-- Header and menu come from js/layout.js (edit them there, once) -->
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main">
+        <section class="container page-intro">
+            <h1>Checkout</h1>
+            <p>Fill in your details and we’ll open WhatsApp with your order written out. Press send in WhatsApp to place it.</p>
+        </section>
+
+        <section class="container section-tight">
+            <div class="empty-state" id="checkout-empty" hidden>
+                <p>Your cart is empty, so there is nothing to check out yet.</p>
+                <a class="btn btn--accent" href="Products.html">Browse products</a>
+            </div>
+
+            <div class="checkout-layout" id="checkout-layout">
+                <form class="panel" id="checkout-form" novalidate>
+                    <h2>Your details</h2>
+                    <div class="db-row">
+                        <div class="field">
+                            <label for="co-name">Full name</label>
+                            <input type="text" id="co-name" autocomplete="name" aria-describedby="co-name-error" required>
+                            <p class="field__error" id="co-name-error"></p>
+                        </div>
+                        <div class="field">
+                            <label for="co-phone">Phone (WhatsApp)</label>
+                            <input type="tel" id="co-phone" autocomplete="tel" placeholder="+237 6XX XXX XXX" aria-describedby="co-phone-error" required>
+                            <p class="field__error" id="co-phone-error"></p>
+                        </div>
+                    </div>
+
+                    <h2 class="co-heading">Delivery</h2>
+                    <p class="form-hint co-intro">Type a place or tap the map. The delivery fee is worked out from the distance between pickup and drop-off.</p>
+
+                    <div class="field">
+                        <label for="co-pickup">Pickup point</label>
+                        <input type="text" id="co-pickup" list="co-places" autocomplete="off" aria-describedby="co-pickup-hint">
+                        <p class="form-hint" id="co-pickup-hint">Orders normally leave from our shop in Molyko, Buea.</p>
+                    </div>
+                    <div class="field">
+                        <label for="co-dropoff">Drop-off point</label>
+                        <input type="text" id="co-dropoff" list="co-places" autocomplete="off" placeholder="e.g. Check Point, Buea · Limbe · Douala" aria-describedby="co-dropoff-error" required>
+                        <p class="field__error" id="co-dropoff-error"></p>
+                    </div>
+                    <datalist id="co-places"></datalist>
+
+                    <div class="co-map-tools">
+                        <div class="chips" role="group" aria-label="What a tap on the map sets">
+                            <button type="button" class="chip" data-map-target="dropoff" aria-pressed="true">Tap map to set drop-off</button>
+                            <button type="button" class="chip" data-map-target="pickup" aria-pressed="false">Tap map to set pickup</button>
+                        </div>
+                        <button type="button" class="btn btn--sm" id="co-locate">Use my location as drop-off</button>
+                    </div>
+                    <div class="co-map" id="co-map" role="application" aria-label="Map of Buea for choosing pickup and drop-off points"></div>
+                    <p class="form-hint co-map-note" id="co-map-note" hidden>The map needs an internet connection. You can still type a place above.</p>
+
+                    <div class="co-estimate" id="co-estimate" aria-live="polite"></div>
+
+                    <div class="field">
+                        <label for="co-address">Exact address or landmark</label>
+                        <textarea id="co-address" rows="2" autocomplete="street-address" placeholder="e.g. Opposite the University of Buea main gate, blue gate" aria-describedby="co-address-error" required></textarea>
+                        <p class="field__error" id="co-address-error"></p>
+                    </div>
+                    <div class="field">
+                        <label for="co-notes">Notes <span class="optional">(optional)</span></label>
+                        <textarea id="co-notes" rows="2" placeholder="Colours, sizes, preferred delivery time…"></textarea>
+                    </div>
+
+                    <p class="form-status" id="checkout-errors" role="alert"></p>
+                    <button type="submit" class="btn btn--accent btn--block btn--whatsapp">Send order on WhatsApp</button>
+                    <p class="form-hint"><strong>Payment: Pending.</strong> Online payment is not available yet. We confirm payment with you on WhatsApp. Delivery fees are estimates and are confirmed with your order.</p>
+                </form>
+
+                <aside class="summary" id="checkout-summary" aria-label="Order summary"></aside>
+            </div>
+
+            <div class="panel done" id="checkout-done" hidden>
+                <h2 tabindex="-1">Your order is ready in WhatsApp</h2>
+                <p>WhatsApp opened in a new tab with your order. Press <strong>send</strong> there to place it. We’ll reply to confirm your order and delivery.</p>
+                <p class="payment-status">Payment status: <strong>Pending</strong></p>
+                <p>WhatsApp didn’t open? <a id="checkout-again" href="https://wa.me/237621386380" target="_blank" rel="noopener">Open it again</a>.</p>
+                <div class="done__actions">
+                    <button type="button" class="btn" id="checkout-clear">I’ve sent it – clear my cart</button>
+                    <a class="btn btn--accent" href="Products.html">Keep shopping</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer comes from js/layout.js -->
+    <div data-layout="footer"></div>
+    <script src="js/products.js"></script>
+    <script src="js/delivery.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

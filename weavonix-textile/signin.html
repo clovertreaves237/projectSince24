@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Weavonix Textile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <main class="auth">
+        <aside class="auth__visual" aria-hidden="true">
+            <img src="img/cam.jpg" alt="">
+            <div class="auth__visual-text">
+                <p class="tag tag--light">Weavonix Textile</p>
+                <p class="auth__quote">Inspiring Care and Comfort for Generations</p>
+            </div>
+        </aside>
+
+        <section class="auth__panel">
+            <!-- Logo comes from js/layout.js -->
+            <script src="js/layout.js" data-layout="auth"></script>
+
+            <!-- Accounts need a server, which the site does not have yet.
+                 The form checks the fields and explains this; nothing is sent. -->
+            <p class="auth__notice"><strong>Accounts are coming soon.</strong> You can already shop and order on WhatsApp without an account.</p>
+
+            <form class="auth__form" id="auth-form" data-auth="login" novalidate>
+                <h1>Login</h1>
+                <p class="auth__sub">Welcome back to Weavonix Textile.</p>
+
+                <div class="field">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" autocomplete="email" aria-describedby="login-email-error" required>
+                    <p class="field__error" id="login-email-error"></p>
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <div class="password">
+                        <input type="password" id="login-password" autocomplete="current-password" aria-describedby="login-password-error" required>
+                        <button type="button" class="password__toggle" aria-controls="login-password" aria-pressed="false">Show</button>
+                    </div>
+                    <p class="field__error" id="login-password-error"></p>
+                </div>
+                <div class="auth__row">
+                    <label class="check"><input type="checkbox" id="login-remember"> Remember me</label>
+                    <a href="contact.html?subject=Account%20help">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn--accent btn--block">Login</button>
+                <p class="form-status auth__status" id="auth-status" role="status" aria-live="polite"></p>
+
+                <p class="auth-switch">Don’t have an account? <a href="signup.html">Register</a></p>
+                <p class="auth__back"><a href="index.html">← Back to the shop</a></p>
+            </form>
+        </section>
+    </main>
+    <script src="js/auth.js"></script>
+</body>
+</html>

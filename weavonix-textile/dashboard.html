@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Dashboard | Weavonix Textile</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and menu come from js/layout.js (edit them there, once) -->
+    <script src="js/store.js"></script>
+    <script src="js/layout.js"></script>
+
+    <main id="main">
+        <section class="container page-intro db-intro">
+            <p class="tag">Store owner</p>
+            <h1>Store Dashboard</h1>
+            <p>Add products, set prices in FCFA and change photos. Changes appear straight away in the shop <strong>in this browser</strong>. Export them to publish for everyone.</p>
+        </section>
+
+        <section class="container section-tight">
+            <ol class="steps db-steps">
+                <li><h3>Edit</h3><p>Add or change products below. Each change is saved as a draft in this browser.</p></li>
+                <li><h3>Preview</h3><p>Open the <a href="Products.html">shop</a> or any <a href="category.html?c=bath">category page</a> to see your draft.</p></li>
+                <li><h3>Export</h3><p>Press “Export products.js” and download the file (and any new photos).</p></li>
+                <li><h3>Publish</h3><p>Replace <code>js/products.js</code> in the site folder (photos go in <code>img</code>), then upload the site.</p></li>
+            </ol>
+
+            <div class="db-bar panel">
+                <p id="db-status" aria-live="polite"></p>
+                <div class="db-bar__actions">
+                    <a class="btn btn--sm" href="Products.html">Preview shop</a>
+                    <button type="button" class="btn btn--sm" id="db-discard">Discard draft</button>
+                    <button type="button" class="btn btn--accent btn--sm" id="db-export">Export products.js</button>
+                </div>
+            </div>
+
+            <p class="db-message" id="db-message" role="status" aria-live="polite"></p>
+
+            <div class="panel db-export" id="db-export-panel" hidden>
+                <h2>Publish your changes</h2>
+                <ol class="db-export__steps">
+                    <li>
+                        <p>Download the new product file:</p>
+                        <button type="button" class="btn btn--accent" id="db-download-js">Download products.js</button>
+                    </li>
+                    <li id="db-export-photos"></li>
+                    <li><p>In the site folder, replace <code>js/products.js</code> with the downloaded file, and put any photos in <code>img</code>.</p></li>
+                    <li><p>Upload the updated site to your host. Every visitor now sees the changes. You can then press “Discard draft”.</p></li>
+                </ol>
+            </div>
+
+            <div class="db-layout">
+                <form class="panel db-form" id="db-form" novalidate>
+                    <h2 id="db-form-title">Add a product</h2>
+
+                    <div class="field">
+                        <label for="db-name">Product name</label>
+                        <input type="text" id="db-name" maxlength="90" aria-describedby="db-name-error" required>
+                        <p class="field__error" id="db-name-error"></p>
+                    </div>
+
+                    <div class="db-row">
+                        <div class="field">
+                            <label for="db-category">Category</label>
+                            <select id="db-category"></select>
+                        </div>
+                        <div class="field">
+                            <label for="db-type">Type <span class="optional">(filter button)</span></label>
+                            <input type="text" id="db-type" list="db-type-list" maxlength="40" placeholder="e.g. Towels" aria-describedby="db-type-error" required>
+                            <datalist id="db-type-list"></datalist>
+                            <p class="field__error" id="db-type-error"></p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="db-price">Price in FCFA <span class="optional">(leave empty for “Price on request”)</span></label>
+                        <input type="text" id="db-price" inputmode="numeric" placeholder="e.g. 12500" aria-describedby="db-price-error">
+                        <p class="field__error" id="db-price-error"></p>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Photo</legend>
+                        <div class="radio-row">
+                            <label><input type="radio" name="db-image-mode" value="library" checked> Use a photo already on the site</label>
+                            <label><input type="radio" name="db-image-mode" value="upload"> Upload a new photo</label>
+                        </div>
+                    </fieldset>
+                    <div class="field" id="db-library-field">
+                        <label for="db-library">Existing photo</label>
+                        <select id="db-library"></select>
+                    </div>
+                    <div class="field" id="db-upload-field" hidden>
+                        <label for="db-upload">New photo <span class="optional">(JPG, PNG or WebP; resized automatically)</span></label>
+                        <input type="file" id="db-upload" accept="image/*" aria-describedby="db-upload-error">
+                        <p class="field__error" id="db-upload-error"></p>
+                    </div>
+                    <div class="db-preview" id="db-preview" aria-live="polite"></div>
+
+                    <div class="field">
+                        <label for="db-description">Description <span class="optional">(optional)</span></label>
+                        <textarea id="db-description" rows="3" maxlength="600"></textarea>
+                    </div>
+
+                    <fieldset class="field">
+                        <legend>Details <span class="optional">(optional: size, case pack, colour…)</span></legend>
+                        <div id="db-details" class="db-details"></div>
+                        <button type="button" class="btn btn--sm" id="db-add-detail">Add a detail</button>
+                    </fieldset>
+
+                    <div class="field">
+                        <label for="db-page">Extra information page <span class="optional">(optional)</span></label>
+                        <select id="db-page"></select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--accent" id="db-save">Add product</button>
+                        <button type="button" class="btn" id="db-cancel" hidden>Cancel editing</button>
+                    </div>
+                </form>
+
+                <section class="panel db-products" aria-labelledby="db-products-title">
+                    <div class="db-products__head">
+                        <h2 id="db-products-title">Products</h2>
+                        <span class="shop-status" id="db-count"></span>
+                    </div>
+                    <label for="db-search" class="visually-hidden">Search products</label>
+                    <input type="search" id="db-search" class="db-search" placeholder="Search by name, type or category">
+                    <ul class="db-list" id="db-list"></ul>
+                </section>
+            </div>
+
+            <p class="db-footnote">No login yet: anyone who opens this page can only change their own browser’s draft. Other visitors only ever see the published <code>js/products.js</code>.</p>
+        </section>
+    </main>
+
+    <!-- Footer comes from js/layout.js -->
+    <div data-layout="footer"></div>
+    <script src="js/products.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
