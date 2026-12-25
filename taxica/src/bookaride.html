@@ -1,0 +1,144 @@
+---
+title: Book A Ride
+styles: [pages.css]
+map: true
+scripts: [js/booking.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">Book A Ride</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Book A Ride</span></p>
+</section>
+
+<p class="sample-data-note"><strong>Not live yet{% if site.demoMode %} · demo mode{% endif %}:</strong> confirming saves a booking on this device only. No driver is contacted, and payment stays <strong>pending</strong>.{% if site.demoMode %} Driver availability and positions are <strong>simulated</strong> until drivers go online through the Driver Portal.{% endif %} To book a taxi today, call <a href="{{ site.phoneHref }}">{{ site.phoneDisplay }}</a>.</p>
+
+<section class="booking-flow" aria-label="Booking steps">
+    <ol class="stepper">
+        <li data-step-label="1" aria-current="step"><span>1</span> Trip</li>
+        <li data-step-label="2"><span>2</span> Route</li>
+        <li data-step-label="3"><span>3</span> Driver</li>
+        <li data-step-label="4"><span>4</span> Confirm</li>
+    </ol>
+
+    <div class="booking-grid">
+        <div class="booking-panel">
+
+            {#- STEP 1: where and when. Riders set their own points (owner's decision). -#}
+            <section class="booking-step" data-step="1" aria-labelledby="step1-title">
+                <h2 id="step1-title" class="step-title" tabindex="-1">Where are you going?</h2>
+                <form id="trip-form" data-validate data-custom-submit data-prefill novalidate>
+                    {%- for kind in ["pickup", "dropoff"] %}
+                    <div class="trip-field" data-point="{{ kind }}">
+                        <label for="{{ kind }}"><span class="trip-dot trip-dot-{{ 'a' if kind == 'pickup' else 'b' }}">{{ 'A' if kind == 'pickup' else 'B' }}</span> {{ 'Pick-up Location' if kind == 'pickup' else 'Drop-off Location' }}</label>
+                        <div class="search-row">
+                            <input type="text" id="{{ kind }}" name="{{ kind }}" placeholder="Type an address or place, then Search" autocomplete="off" required data-coords="#{{ kind }}-lat"{% if kind == 'dropoff' %} data-differs="#pickup"{% endif %}>
+                            <button type="button" class="chip-btn search-btn" data-search="{{ kind }}"><i class="fa fa-search" aria-hidden="true"></i> Search</button>
+                        </div>
+                        <input type="hidden" id="{{ kind }}-lat" name="{{ kind }}_lat"><input type="hidden" id="{{ kind }}-lng" name="{{ kind }}_lng">
+                        <ul class="search-results" id="{{ kind }}-results" hidden></ul>
+                        <div class="trip-actions">
+                            <button type="button" class="chip-btn" data-pin="{{ kind }}" aria-pressed="false"><i class="fa fa-map-marker" aria-hidden="true"></i> Pick on map</button>
+                            {%- if kind == 'pickup' %}
+                            <button type="button" class="chip-btn" id="use-location"><i class="fa fa-crosshairs" aria-hidden="true"></i> Use my location</button>
+                            {%- endif %}
+                        </div>
+                    </div>
+                    {%- endfor %}
+
+                    <div class="trip-row">
+                        <div class="trip-field">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required data-not-past>
+                        </div>
+                        <div class="trip-field">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" name="time" required data-after-now-with="#date">
+                        </div>
+                    </div>
+                    <div class="trip-row">
+                        <div class="trip-field">
+                            <label for="package">Taxi Package</label>
+                            <select id="package" name="package" required>
+                                <option value="basic">Basic Package</option>
+                                <option value="standard">Standard Package</option>
+                                <option value="premium">Premium Package</option>
+                            </select>
+                        </div>
+                        <div class="trip-field">
+                            <label for="passengers">Passengers</label>
+                            <input type="number" id="passengers" name="passengers" min="1" max="4" value="1" inputmode="numeric" required>
+                        </div>
+                    </div>
+                    <button type="button" class="link-btn" id="ride-now">Ride now (set today, in 10 minutes)</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                    <p class="privacy-note">Address search uses OpenStreetMap. What you type is sent to their search service.</p>
+                    <div class="step-nav">
+                        <button type="submit" class="book-button">See Route <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </form>
+            </section>
+
+            {#- STEP 2: route -#}
+            <section class="booking-step" data-step="2" aria-labelledby="step2-title" hidden>
+                <h2 id="step2-title" class="step-title" tabindex="-1">Your route</h2>
+                <div id="route-summary"></div>
+                <div class="step-nav">
+                    <button type="button" class="ghost-btn" data-go="1"><i class="fa fa-arrow-left" aria-hidden="true"></i> Change trip</button>
+                    <button type="button" class="book-button" id="to-drivers">Driver <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </section>
+
+            {#- STEP 3: driver. System assigns the nearest, or the rider chooses (owner's decision). -#}
+            <section class="booking-step" data-step="3" aria-labelledby="step3-title" hidden>
+                <h2 id="step3-title" class="step-title" tabindex="-1">Your driver</h2>
+                <fieldset class="assign-mode">
+                    <legend class="sr-only">How should we choose your driver?</legend>
+                    <label class="assign-option"><input type="radio" name="assign" value="nearest" checked>
+                        <span><strong>Assign the nearest available driver</strong><br><small id="nearest-text">Fastest option.</small></span></label>
+                    <label class="assign-option"><input type="radio" name="assign" value="choose">
+                        <span><strong>I'll choose my driver</strong><br><small>Pick from the drivers available for your time.</small></span></label>
+                </fieldset>
+                <div id="choose-panel" hidden>
+                    <p class="step-hint">For rides in the next 30 minutes a driver must be online and within 15 km of your pick-up; for later rides, working at that time.</p>
+                    <label class="toggle-line"><input type="checkbox" id="only-available" checked> Only show drivers available for my time</label>
+                    <ul class="driver-results" id="driver-results" aria-live="polite"></ul>
+                </div>
+                <p class="form-status" id="driver-status" role="status" aria-live="polite"></p>
+                <div class="step-nav">
+                    <button type="button" class="ghost-btn" data-go="2"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back</button>
+                    <button type="button" class="book-button" id="to-confirm">Review Booking <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </section>
+
+            {#- STEP 4: confirmation. Payment is recorded as pending (owner's decision). -#}
+            <section class="booking-step" data-step="4" aria-labelledby="step4-title" hidden>
+                <h2 id="step4-title" class="step-title" tabindex="-1">Confirm your booking</h2>
+                <dl class="booking-summary" id="booking-summary"></dl>
+                <div class="trip-field" style="margin-top: 1rem;">
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" required>
+                        <option value="">Choose…</option>
+                        <option value="mobile_money">Mobile Money</option>
+                        <option value="debit_card">Debit Card</option>
+                        <option value="credit_card">Credit Card</option>
+                    </select>
+                    <p class="field-error" id="payment-method-error" aria-live="polite"></p>
+                </div>
+                <p class="step-hint"><strong>Payment status: Pending.</strong> Nothing is charged now. Fare in {{ site.currency }}; see <a href="taxirating.html">Our Taxi Rate</a> (rates to be confirmed).</p>
+                <div class="step-nav" id="confirm-nav">
+                    <button type="button" class="ghost-btn" data-go="3"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back</button>
+                    <button type="button" class="book-button" id="confirm-booking"><i class="fa fa-check" aria-hidden="true"></i> Confirm Booking</button>
+                </div>
+                <div class="booking-done" id="booking-done" hidden>
+                    <h3><i class="fa fa-check-circle" aria-hidden="true"></i> Booking <span id="booking-ref"></span> saved</h3>
+                    <p>Saved <strong>on this device only</strong>; payment is <strong>pending</strong>. No driver was contacted yet.{% if site.demoMode %} The map shows a <strong>simulated</strong> driver heading to your pick-up.{% endif %}</p>
+                    <p class="done-links"><a href="my-booking.html" class="about-first-section-btn">See My Booking</a> <a href="bookaride.html" class="ghost-btn">Book Another Ride</a></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="booking-map-wrap">
+            <div id="booking-map" class="booking-map" role="region" aria-label="Map: tap to set pick-up and drop-off points"></div>
+            <p class="map-hint" id="map-hint">Tap <strong>Pick on map</strong>, then tap the map. Pins can be dragged.</p>
+        </div>
+    </div>
+</section>

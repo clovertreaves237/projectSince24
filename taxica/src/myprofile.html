@@ -1,0 +1,77 @@
+---
+title: My Profile
+styles: [myprofile.css]
+navAvatar: true
+---
+<section class="service-board">
+    <h1 class="service-h1">My Profile</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Customer Profile</span></p>
+</section>
+<section class="profile-main-container">
+    {#- Sample profile (not a real customer). -#}
+    <div class="profile-personal-info">
+        <div class="profile-img-div">
+            <img src="img/gclo.jpg" alt="Profile picture" class="profile-image">
+        </div>
+        <div class="profile-name-emaile">
+            <h2 class="profile-name">Lesley Laselow</h2>
+            <a class="profile-emaile">taxicar@gmail.com</a>
+        </div>
+        <ul class="profile-link-container">
+            <li><a href="my-booking.html"><i class="fa fa-calendar-check-o" aria-hidden="true"></i> My Booking</a></li>
+            <li><a href="cancel-booking.html"><i class="fa fa-times-circle" aria-hidden="true"></i> Cancel Booking</a></li>
+            <li><a href="payment-history.html"><i class="fa fa-credit-card" aria-hidden="true"></i> Payment History</a></li>
+            <li><a href="loginform.html"><i class="fa fa-sign-out" aria-hidden="true"></i> LogOut</a></li>
+        </ul>
+    </div>
+
+    <form class="profile-complete-info" data-validate novalidate
+          data-success-message="Details are valid, but profiles are not connected to a backend yet, so nothing was saved.">
+        <h2 class="profileInfo-h2">Profile Infos</h2>
+        <div class="first-form-group">
+            <div class="group-info">
+                <label for="p-first">First Name</label>
+                <input type="text" id="p-first" name="first_name" autocomplete="given-name" required>
+            </div>
+            <div class="group-info">
+                <label for="p-last">Last Name</label>
+                <input type="text" id="p-last" name="last_name" autocomplete="family-name" required>
+            </div>
+        </div>
+        <div class="first-form-group">
+            <div class="group-info">
+                <label for="p-phone">Phone</label>
+                <input type="tel" id="p-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XXX XXX" required data-phone>
+            </div>
+            <div class="group-info">
+                <label for="p-email">Email</label>
+                <input type="email" id="p-email" name="email" autocomplete="email" required>
+            </div>
+        </div>
+        <div class="group-info address">
+            <label for="p-address">Address <span class="optional">(optional)</span></label>
+            <input type="text" id="p-address" name="address" autocomplete="street-address" data-label="Address">
+        </div>
+        <button type="submit" class="profile-complete-info-btn">Save Changes</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <form class="change-pass" data-validate novalidate
+          data-success-message="Passwords are valid, but accounts are not connected yet, so the password was not changed.">
+        <h2 class="change-pass-h2">Change Password</h2>
+        <div class="pass-group">
+            <label for="p-old">Old Password</label>
+            <input type="password" id="p-old" name="old_password" placeholder="Old Password" autocomplete="current-password" required>
+        </div>
+        <div class="pass-group">
+            <label for="p-new">New Password</label>
+            <input type="password" id="p-new" name="new_password" placeholder="New Password" autocomplete="new-password" minlength="8" required data-differs="#p-old">
+        </div>
+        <div class="pass-group">
+            <label for="p-new2">Re-type Password</label>
+            <input type="password" id="p-new2" name="new_password_confirm" placeholder="Re-type Password" autocomplete="new-password" required data-match="#p-new" data-label="Re-typed password">
+        </div>
+        <button type="submit" class="profile-complete-info-btn">Save Changes</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+</section>

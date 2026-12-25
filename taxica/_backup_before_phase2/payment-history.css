@@ -1,0 +1,131 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'inter',sans-serif;
+    overflow: none;
+}
+/* ----------My Booking Image Styling------- */
+
+section.history-section1{
+    background: url(img/placeholders/banner-01-placeholder.svg);
+    background-size: cover;
+    background-position: center;
+    backface-visibility: 1000px;
+    position: relative;
+    border: none;
+    height: 400px;
+    width: 1516px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+    background-color: rgba(0, 0, 0, 0.596);
+    z-index: 1;
+}
+.background-image {
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    padding-top:150px;
+    text-align: center;
+    color: #fff;
+    font-family: 'inter' , sans-serif;
+    font-size: 30px;
+    line-height: 15px;
+    width: 100%;
+}
+span{
+    color: #FFB300;
+}
+.background-image a{
+color: #fff;
+text-decoration: none;
+transition: .6s;
+}
+.background-image a:hover{
+color: #FFB300;
+}
+/* -------Table  Styling ------- */
+
+.history-section2{
+    display: flex;
+    margin: 40px;
+    margin-left: 60px;
+    gap: 30px;
+    
+}
+
+.profile {
+    border: none;
+    box-shadow: 0 0 40px 10px rgba(169, 169, 169, 0.308);
+    border-radius: 20px;
+    background-color: #ffffff;
+    width: 35rem;
+    padding: 20px;
+    height: 40.7rem;
+    margin-top: 1rem;
+}
+.profile .profile-image img{
+    border-radius: 50%;
+}
+.profile .profile-image {
+    text-align: center;
+    line-height: 10px;
+}
+
+.profile .profile-menu{
+    line-height: 50px;
+    display: block;
+}
+.profile .profile-menu a{
+    text-decoration: none;
+    color:#000 ;
+    transition: .6s;
+}
+.profile .profile-menu ul li a:hover{
+    padding-left: 7px;   
+}
+.profile .profile-menu ul li{
+    list-style: none;
+    font-size: 20px;   
+}
+.profile .profile-menu ul li a i{
+    color: #FFB300;
+    padding-right: 15px;
+    gap: 50px;
+}
+/* ----The Other Box---- */
+
+.my-history{
+    margin: 20px;
+    border: none;
+    border-radius: 20px;
+    padding: 20px;
+    width: 900px;
+    height:650px ;
+    box-shadow: 0 0 25px 3px rgba(169, 169, 169, 0.363);
+}
+.small-nav{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.small-nav input{
+    height: 40px;
+    align-self: center;
+    border-radius: 10px;
+    font-size: 17px;
+    outline: none;
+}
+.small-nav input:focus-visible{
+    border: 2px solid #FFB300;
+}
+.space{
+    align-self: center;
+    
+}
+table td,th{
+border-bottom: 2px solid rgba(128, 128, 128, 0.322);
+padding: 30px 70px;
+}

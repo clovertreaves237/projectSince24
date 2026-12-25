@@ -1,0 +1,226 @@
+/* Moved out of taxisingle.html (was an inline <style> block) in Phase 2. */
+
+.taxi-service {
+    padding: 60px 20px;
+    background-color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Flex Layout for Taxi Section */
+  .taxi-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  
+  /* Taxi Image Section */
+  .taxi-image {
+    flex: 1;
+  }
+  
+  .taxi-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  
+  /* Text and Key Info Section */
+  .key-information {
+    flex: 1;
+  }
+  
+  .key-information h5 {
+    color: #FFA500;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  
+  .key-information h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+  
+  .key-information p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  
+  .book-now-button {
+    display: inline-block;
+    margin-bottom: 30px;
+    padding: 12px 25px;
+    background-color: #FFA500;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  
+  .book-now-button:hover {
+    background-color: #ff8800;
+  }
+  
+  /* Info List */
+  .info-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: -1rem;
+  }
+  
+  .info-list li {
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  
+  }
+  
+  .info-list li i {
+    color: #FFA500;
+    margin-right: 10px;
+    font-size: 18px;
+  }
+  .text-box{
+    background-color: #ffffff;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px;
+  }
+  .main-heading_p{
+    color: #f5b700;
+    font-weight: bold;
+    font-size: 30px;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+.main-heading_p::after{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background: rgba(245, 183, 0, 0.3);
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+.text{
+    font-size: 40px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #111;
+}
+.newhead{
+    max-width: 600px;
+    margin: 0% auto;
+    padding: 20px;
+    text-align: center;
+    margin-top: 100px;
+}
+<!--slots-->
+.row{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.taxi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 16px;
+}
+.buttonss {
+    background: rgba(250, 185, 6, 0.936);
+    padding: 12px 0px;
+    font-size: 16px;
+    font-weight: bold;
+    color: azure;
+    border-radius: 0 0 16px 16px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    transition: background 1s ease;
+    margin-top: auto;
+    text-align: center;
+}
+.buttonss:hover{
+    color: white;
+    background-color: black;
+   
+}
+.taxi-card img{
+    width: 100%;
+    height: 90%;
+}
+.price{
+    color: orange;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+}
+.divider{
+    height: 3px;
+    background: orange;
+    width: 40px;
+    margin: auto;
+    border-radius: 4px;
+    text-align: center;
+}
+.features {
+  display: flex;
+    padding: 0 20px;
+    margin: 15px 0;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+    position: relative;
+}
+.features :is(div){
+  color: #000000;
+}
+
+.feature{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.feature i{
+    color: orange;
+    margin-right: 10px;
+    width: 24px;
+    text-align: center;
+}
+.feature-span{
+    color: #000000;
+    font-weight: bold;
+    font-size: 16px;
+    position: absolute;
+    right: 1rem;
+}
+.row{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+h2.car-name-h2{    text-align: center;
+}

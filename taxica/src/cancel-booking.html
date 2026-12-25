@@ -1,0 +1,57 @@
+---
+title: Cancel Booking
+stylesBefore: [my-booking.css]
+styles: [pages.css]
+sampleData: true
+scripts: [js/account-bookings.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">Cancel Booking</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Cancel Booking</span></p>
+</section>
+
+<section class="booking-section2">
+{% include "partials/account-sidebar.njk" %}
+
+    <div class="my-bookings">
+        <div class="small-nav">
+            <h1>Cancel Booking</h1>
+        </div>
+        <p class="cancel-intro">Only upcoming bookings can be cancelled.</p>
+        <p class="sample-data-note" style="margin: 0 0 1rem;"><strong>Sample data:</strong> bookings you made on this device can be cancelled here (on this device only). The #2376 example row cannot be cancelled.</p>
+        <p class="form-status" id="cancel-status" role="status" aria-live="polite"></p>
+        <hr>
+        <div class="table">
+            <table data-local-bookings="cancel">
+                <caption class="sr-only">Upcoming bookings you can cancel</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Car Info</th>
+                        <th scope="col">Journey Date</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%- for b in sampleBookings.bookings %}{% if b.status == "upcoming" %}
+                    <tr>
+                        <td>
+                            <div class="car-info">
+                                <img src="img/placeholders/car-placeholder.svg" alt="">
+                                <div class="image-content">
+                                    <h6>{{ b.car }} <br> Booking ID : #{{ b.id }}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td><h6>{{ b.date }} <br> {{ b.time }}</h6></td>
+                        <td>{{ b.price }}</td>
+                        <td><span class="status-badge status-upcoming">Upcoming</span></td>
+                        <td><button type="button" class="cancel-btn" disabled aria-label="Cancel booking #{{ b.id }} (not connected yet)">Cancel</button></td>
+                    </tr>
+                    {%- endif %}{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

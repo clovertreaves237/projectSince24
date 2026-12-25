@@ -1,0 +1,66 @@
+.header{
+    font-family: Arial,sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.bg-image{
+    background-image: url(../images/Screenshot_20250417-132526~2.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding-top: 200px;
+    padding-bottom: 200px;
+}
+
+.header1{
+    font-family: Arial,sans-serif;
+    display: flex;
+    color: white;
+    justify-content: center;
+}
+
+/*=======================================================================section one styling====================================================================*/
+
+.header2{
+    color:  #FCD12A;;
+    font-family: sans-serif;
+    font-weight: 10;
+}
+
+.text{
+    display: flex;
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.header3{
+    font-size: xx-large;
+    font-family: sans-serif;
+    width: 400px;
+}
+
+.text-1{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.header4{
+    color: #FCD12A;
+    gap: 10px;
+}
+
+.how-booking-takes{
+    font-family: sans-serif;
+}
+
+.images-questions{
+    display: flex;
+    gap: 30px;
+}
+
+.container{
+    justify-items: center;
+}
+
+

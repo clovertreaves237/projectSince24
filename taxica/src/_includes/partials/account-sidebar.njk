@@ -1,0 +1,24 @@
+{#- Sidebar shared by My Booking, Cancel Booking and Payment History.
+    Clovis Johnson is a SAMPLE user, not a real customer. -#}
+{%- set accountLinks = [
+    ["myprofile.html", "fa-user-o", "My Profile"],
+    ["my-booking.html", "fa-table", "My Booking"],
+    ["cancel-booking.html", "fa-times-circle-o", "Cancel Booking"],
+    ["payment-history.html", "fa-credit-card", "Payment History"],
+    ["loginform.html", "fa-sign-out", "Logout"]
+] -%}
+        <aside class="profile" aria-label="My account">
+            <div class="profile-image">
+                <img src="img/white-1.jpg" alt="Profile picture">
+                <h2 class="profile-image-h2">Clovis Johnson</h2>
+                <p style="color: gray; margin-bottom: .2rem;">clovis20@gmail.com</p>
+            </div>
+            <hr>
+            <nav class="profile-menu" aria-label="Account pages">
+                <ul class="booking-ul">
+                    {%- for l in accountLinks %}
+                    <li><a href="{{ l[0] }}"{% if page.url == '/' + l[0] %} aria-current="page"{% endif %}><i class="fa {{ l[1] }}" aria-hidden="true"></i>{{ l[2] }}</a></li>
+                    {%- endfor %}
+                </ul>
+            </nav>
+        </aside>

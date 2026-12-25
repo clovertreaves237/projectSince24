@@ -1,0 +1,61 @@
+---
+title: My Booking
+stylesBefore: [my-booking.css]
+styles: [pages.css]
+sampleData: true
+scripts: [js/account-bookings.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">My Booking</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">My Booking</span></p>
+</section>
+
+<section class="booking-section2">
+{% include "partials/account-sidebar.njk" %}
+
+    <div class="my-bookings">
+        <div class="small-nav">
+            <h1>My Booking</h1>
+            <div class="space">
+                <label for="booking-filter" class="sr-only">Search bookings</label>
+                <input type="search" id="booking-filter" placeholder="search" data-table-filter="#booking-table">
+                <a href="bookaride.html" class="small-nav-btn"><i class="fa fa-car" aria-hidden="true"></i> BOOK A TAXI</a>
+            </div>
+        </div>
+        <p class="sample-data-note" style="margin: 1rem 0;"><strong>Sample data:</strong> the numbered rows are examples. Bookings you make on this device appear first.</p>
+        <hr>
+        <div class="table">
+            <table id="booking-table" data-local-bookings="list">
+                <caption class="sr-only">Your bookings</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Car Info</th>
+                        <th scope="col">Journey Date</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%- for b in sampleBookings.bookings %}
+                    <tr>
+                        <td>
+                            <div class="car-info">
+                                <img src="img/placeholders/car-placeholder.svg" alt="">
+                                <div class="image-content">
+                                    <h6>{{ b.car }} <br> Booking ID : #{{ b.id }}</h6>
+                                </div>
+                            </div>
+                        </td>
+                        <td><h6>{{ b.date }} <br> {{ b.time }}</h6></td>
+                        <td>{{ b.price }}</td>
+                        <td><span class="status-badge status-{{ b.status }}">{{ b.status | capitalize }}</span></td>
+                        <td><button type="button" class="eye" aria-label="View booking #{{ b.id }} (not connected yet)" disabled><i class="fa fa-eye" aria-hidden="true"></i></button></td>
+                    </tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+            <p class="table-empty" hidden>No bookings match your search.</p>
+        </div>
+    </div>
+</section>

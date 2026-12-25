@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <title>Taxicar — Home</title>
+</head>
+<body>
+    <header class="page-header">
+        
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <div class="logo-container">
+                        <a href="HomePage.html"><div class="logo">
+                            
+                        </div></a>
+                        <a href="HomePage.html"><span class="logo-text"><span>T</span>ax<span>I</span>car</span></a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="HomePage.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Taxi <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Taxi.html" class="dropdown-link">Taxi</a></li>
+                        <li><a href="taxisingle.html" class="dropdown-link" style="border-bottom: none;">Taxi Single</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Services <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu" style="height: 210px;">
+                        <li><a href="service.html" class="dropdown-link">Services</a></li>
+                        <li><a href="single_services.html" class="dropdown-link" style="border-bottom: none;">Single Services</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Pages <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link ">My Account <i class="fa fa-chevron-right"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="myprofile.html" class="secondary-dropdown-link">My Profile</a></li>
+                                <li><a href="my-booking.html" class="secondary-dropdown-link">My Booking</a></li>
+                                <li><a href="cancel-booking.html" class="secondary-dropdown-link">Cancel Booking</a></li>
+                                <li><a href="payment-history.html" class="secondary-dropdown-link" style="border-bottom: none;">Payment History</a></li>
+                            </ul>
+                        </li>
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link se-nav-link-right">Driver <i class="fa fa-chevron-right"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="drivers.html" class="secondary-dropdown-link">Driver</a></li>
+                                <li><a href="driver-single.html" class="secondary-dropdown-link" style="border-bottom: none;">Single Driver</a></li>
+                            </ul>
+                            </li>
+                        </li>
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link ">Authentication <i class="fa fa-chevron-right" style="position: relative; right: -2rem;"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="loginform.html" class="secondary-dropdown-link">Login</a></li>
+                                <li><a href="customerForm.html" class="secondary-dropdown-link" style="border-bottom: none;">Register</a></li>
+                            </ul>
+                            </li>
+                        </li>
+                        <li><a href="bookaride.html" class="dropdown-link">Book A Ride</a></li>
+                        <li><a href="taxirating.html" class="dropdown-link">Our Taxi Rate</a></li>
+                        <li><a href="outeam.html" class="dropdown-link" style="border-bottom: none;">Our Team</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="SingleBlog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <div class="search-container">
+                        <a href="#" class="nav-link search-icon">
+                            <i class="icon fa fa-search"></i>
+                        </a>
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="bookaride.html" class="nav-link book-taxi">
+                        <i class="icon fa fa-car"></i>
+                       Book a Taxi
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        </header>
+
+    <!-- Banner -->
+    <section class="homepage-board">
+        <h1 class="homepage-h1">Welcome To Taxicar</h1>
+        <h2 class="homepage-h2">Book Your <span class="taxi-effect">Taxi</span> From Your Phone</h2>
+        <p class="homepage-board-para">Taxicar transport service has come to ease movement. Say no to time wastage forever.</p>
+        <div class="homepage-board-btns">
+            <a href="bookaride.html" class="read_more-link">Book A Ride</a>
+            <a href="service.html" class="learn_more-link">Our Services</a>
+        </div>
+    </section>
+
+    <!-- Quick booking: sends the details to the Book A Ride page -->
+    <form class="booking-form" action="bookaride.html" method="get">
+        <h2 class="ridbooking-h2">Book A Ride</h2>
+        <div class="booking-form-group">
+            <label for="home-pickup">Pick-up Location</label>
+            <input type="text" id="home-pickup" name="pickup" placeholder="Where are you?" required>
+        </div>
+        <div class="booking-form-group">
+            <label for="home-dropoff">Drop-off Location</label>
+            <input type="text" id="home-dropoff" name="dropoff" placeholder="Where to?" required>
+        </div>
+        <div class="booking-form-group">
+            <label for="home-date">Date</label>
+            <input type="date" id="home-date" name="date" required>
+        </div>
+        <div class="booking-form-group">
+            <label for="home-time">Time</label>
+            <input type="time" id="home-time" name="time" required>
+        </div>
+        <div class="book-button-container">
+            <button type="submit" class="book-button">Continue Booking</button>
+        </div>
+    </form>
+
+    <!-- Book from your phone -->
+    <section class="about-first-section home-phone-section">
+        <div class="about-first-section-img">
+            <img src="img/phonebooking.jpg" alt="Booking a Taxicar ride on a phone" class="first-section-img-image">
+        </div>
+        <div class="about-first-section-content">
+            <h2 class="about-first-section-h2">Book From Your Phone</h2>
+            <h3 class="about-first-section-h3">Your Taxi, A Few Taps Away</h3>
+            <ul class="about-first-section-ul">
+                <li class="first-section-ul-li"><i class="fa fa-check"></i> Set your pick-up and drop-off points</li>
+                <li class="first-section-ul-li"><i class="fa fa-check"></i> See the drivers who run your route</li>
+                <li class="first-section-ul-li"><i class="fa fa-check"></i> Follow your taxi on a live map</li>
+            </ul>
+            <a href="bookaride.html" class="about-first-section-btn">Book A Ride</a>
+        </div>
+    </section>
+
+    <!-- Services (same cards and text as service.html) -->
+    <h2 class="services-heads">Services</h2>
+    <h2 class="services-intro-h2">Our Best Services For You</h2>
+    <div class="services-container-1">
+        <div class="transport-services">
+            <div class="services-img">
+                <img src="img/service-pic-1.jpg" alt="Online booking" class="services-img-1">
+            </div>
+            <div class="each-services">
+                <h2 class="services-h2">Online Booking</h2>
+                <h3 class="services-h3">Seamless Travel at Your Fingertips</h3>
+                <p class="services-para">Gone are the days of long queues and last-minute hassles! With our instant online booking, reserve your ride in under 60 seconds. Whether it’s a quick city transfer or a stress-free airport journey, our real-time tracking and 24/7 support ensure you are always in control.</p>
+                <a href="single_services.html" class="services-btn first">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="transport-services">
+            <div class="services-img">
+                <img src="img/service-pic-6.jpg" alt="City transport" class="services-img-1">
+            </div>
+            <div class="each-services">
+                <h2 class="services-h2">City Transport</h2>
+                <h3 class="services-h3">Explore Every Corner with Ease</h3>
+                <p class="services-para">Navigate the urban jungle like a local! Our city transport service offers comfortable, on-demand rides tailored to your schedule. From business meetings to weekend getaways, our professional drivers know the fastest routes—so you avoid traffic and save time.</p>
+                <a href="single_services.html" class="services-btn ">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="transport-services">
+            <div class="services-img">
+                <img src="img/service-pic-4.jpg" alt="Airport booking" class="services-img-1">
+            </div>
+            <div class="each-services">
+                <h2 class="services-h2">Airport Booking</h2>
+                <h3 class="services-h3">Your Flight, Our Priority</h3>
+                <p class="services-para">Start your journey relaxed with our punctual airport transfers. We monitor flight delays, provide meet-and-greet services, and guarantee no hidden fees. Perfect for solo travelers, families, or corporate guests.</p>
+                <a href="single_services.html" class="services-btn third">Read More <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <p class="center-link"><a href="service.html" class="about-first-section-btn">All Services</a></p>
+
+    <!-- Drivers -->
+    <section class="about-second-section" style="margin-top: 5rem;">
+        <h2 class="about-second-section-h2">Our Drivers</h2>
+        <h3 class="about-second-section-h3">Meet Our Expert Drivers</h3>
+        <p class="sample-data-note"><strong>Sample data:</strong> these driver cards are for layout only. They do not show who is available or on duty.</p>
+        <div class="about-second-section-drivers-cataloge">
+            <div class="driver-cataloge-phase-1">
+                <div class="driver-cataloge">
+                    <a href="driver-single.html" class="driver-card-link">
+                        <div class="driver-cataloge-img"><img src="img/glouis.jpg" alt="Egebe Louis" class="driver-cataloge-img-image"></div>
+                        <h2 class="cataloge-h2">Egebe Louis</h2>
+                        <h3 class="cataloge-h3">Senior Driver</h3>
+                    </a>
+                </div>
+                <div class="driver-cataloge">
+                    <div class="driver-cataloge-img"><img src="img/gclo.jpg" alt="Cho Clovette" class="driver-cataloge-img-image"></div>
+                    <h2 class="cataloge-h2">Cho Clovette</h2>
+                    <h3 class="cataloge-h3">Expert Driver</h3>
+                </div>
+                <div class="driver-cataloge">
+                    <div class="driver-cataloge-img"><img src="img/gbrilliant.jpg" alt="Brilliant Ashu" class="driver-cataloge-img-image"></div>
+                    <h2 class="cataloge-h2">Brilliant Ashu</h2>
+                    <h3 class="cataloge-h3">Expert Driver</h3>
+                </div>
+                <div class="driver-cataloge">
+                    <div class="driver-cataloge-img"><img src="img/gbilly.jpg" alt="Billy Jones" class="driver-cataloge-img-image"></div>
+                    <h2 class="cataloge-h2">Billy Jones</h2>
+                    <h3 class="cataloge-h3">Expert Driver</h3>
+                </div>
+            </div>
+        </div>
+        <p class="center-link" style="margin-top: 3rem;"><a href="drivers.html" class="about-first-section-btn">All Drivers</a></p>
+    </section>
+
+    <!-- Call to book -->
+    <section class="taxiColor-section home-cta">
+        <div class="blackAndyellow">
+            <div class="blackAndyellow-img"><img src="img/taxi1.png" alt="" class="yellowandblack-img-image"></div>
+            <div class="blackAndyellow-img"><img src="img/taxi1.png" alt="" class="yellowandblack-img-image"></div>
+        </div>
+        <h2 class="individualContent-h2">Need A Ride? Call Us To Book Your Taxi</h2>
+        <h2 class="telephoneAndlink-h2"><a href="tel:+237621386380" class="tel-link"><i class="fa fa-phone"></i> +237 621 386 380</a></h2>
+        <div><a href="bookaride.html" class="book-cab-btn-link">Book A Cab <i class="fa fa-car"></i></a></div>
+    </section>
+
+    <footer class="footer-main">
+        <div class="taxicolor"></div>
+        <div class="footer-columns">
+            <div class="footer-column-1">
+                <div class="footer-logo-container">
+                    <div class="footer-logo">
+                        <img src="img/placeholders/car-placeholder.svg" alt="" class="footer-log-img">
+                    </div>
+                    <h2 class="logo-text"><span>T</span>ax<span>I</span>car</h2>
+                </div>
+                <div class="footer-column-1-contents">
+                    <p class="column-1-content-p">Taxicar transport service has come to ease movement.<br>Say no to time wastege forever. Feel free to check our insights.</p>
+                    <ul class="column-1-content-ul">
+                        <li> <a href="tel:+237621386380"><i class="fa fa-phone"></i>+237 621 386 380</a></li>
+                        <li> <a><i class="fa fa-map-marker"></i>Mile 17 Road Cameroon </a></li>
+                        <li><a><i class="fa fa-envelope-o"></i>www.Taxicar.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-column-2">
+              <h2 class="column-2-h2">Quick Links</h2>
+              <ul class="column-2-content-ul">
+                  <li><a href="Taxi.html"><i class="fa fa-arrow-right"></i> Our Taxis</a></li>
+                  <li><a href="taxirating.html"><i class="fa fa-arrow-right"></i> Our Taxi Rate</a></li>
+                  <li><a href="outeam.html"><i class="fa fa-arrow-right"></i> Our Team</a></li>
+                  <li><a href="drivers.html"><i class="fa fa-arrow-right"></i> Our Driver</a></li>
+                  <li><a href="Drivers_Registration_form.html"><i class="fa fa-arrow-right"></i> Become A Driver</a></li>
+              </ul>
+            </div>
+            <div class="footer-column-2 column-22">
+              <h2 class="column-2-h2" >Support center </h2>
+              <ul class="column-2-content-ul">
+                  <li><a href="bookaride.html"><i class="fa fa-arrow-right"></i> Book A Ride</a></li>
+                  <li><a href="contact.html"><i class="fa fa-arrow-right"></i> Contact Us</a></li>
+                  <li><a href="single_services.html"><i class="fa fa-arrow-right"></i> Our Services</a></li>
+
+              </ul>
+            </div>
+            <div class="footer-column-4">
+                <h2 class="column-2-h2">Newsletter</h2>
+                <p class="column-1-content-p" >Help us improvert our services by leaving a comment and raiting.</p>
+                <input type="email" placeholder="-------Your Email-------"><br>
+                <button type="submit" class="subscribe-btn">SUBSCRIBE NOW</button>
+                <div class="footer-raitings">
+                  <h2 class="reting-text">Ratings/Feedback</h2>
+                  <div class="raiting-stars">
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  </div>
+                  <div class="raiting-comments">
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p19.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Kelly Moroni</h4>
+                                <p class="client-says">I will love another ride next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p21.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Frankline Kurts</h4>
+                                <p class="client-says">You are my one I'll come next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p22.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Micky Perez</h4>
+                                <p class="client-says">Now i go to work really sharp thanks</p>
+                            </div>
+                        </div>
+                      
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class="taxicolo">
+            TaxIcar&COPY;copyright2025 allright reserved.
+        </div>
+    </footer>
+</body>
+</html>

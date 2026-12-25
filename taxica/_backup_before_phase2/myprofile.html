@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>My Profile</title>
+    <style>
+        ul.profile-link-container :is(.fa){
+            color: #ffD854;
+            margin-right: .2rem;
+        }
+        ul.profile-link-container :is(a):hover{
+            color: #ffD854;
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        
+        <nav class="navbar">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <div class="logo-container">
+                        <a href="HomePage.html"><div class="logo">
+                            
+                        </div></a>
+                        <a href="HomePage.html"><span class="logo-text"><span>T</span>ax<span>I</span>car</span></a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a href="HomePage.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Taxi <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="Taxi.html" class="dropdown-link">Taxi</a></li>
+                        <li><a href="taxisingle.html" class="dropdown-link" style="border-bottom: none;">Taxi Single</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Services <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu" style="height: 210px;">
+                        <li><a href="service.html" class="dropdown-link">Services</a></li>
+                        <li><a href="single_services.html" class="dropdown-link" style="border-bottom: none;">Single Services</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Pages <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link ">My Account <i class="fa fa-chevron-right"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="myprofile.html" class="secondary-dropdown-link">My Profile</a></li>
+                                <li><a href="my-booking.html" class="secondary-dropdown-link">My Booking</a></li>
+                                <li><a href="cancel-booking.html" class="secondary-dropdown-link">Cancel Booking</a></li>
+                                <li><a href="payment-history.html" class="secondary-dropdown-link" style="border-bottom: none;">Payment History</a></li>
+                            </ul>
+                        </li>
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link se-nav-link-right">Driver <i class="fa fa-chevron-right"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="drivers.html" class="secondary-dropdown-link">Driver</a></li>
+                                <li><a href="driver-single.html" class="secondary-dropdown-link" style="border-bottom: none;">Single Driver</a></li>
+                            </ul>
+                            </li>
+                        </li>
+                        <li class=" secondary-nav-item">
+                            <a href="#" class="nav-link secondar-nav-link ">Authentication <i class="fa fa-chevron-right" style="position: relative; right: -2rem;"></i></a>
+                            <ul class="secondaey-dropdown-menu">
+                                <li><a href="loginform.html" class="secondary-dropdown-link">Login</a></li>
+                                <li><a href="customerForm.html" class="secondary-dropdown-link" style="border-bottom: none;">Register</a></li>
+                            </ul>
+                            </li>
+                        </li>
+                        <li><a href="bookaride.html" class="dropdown-link">Book A Ride</a></li>
+                        <li><a href="taxirating.html" class="dropdown-link">Our Taxi Rate</a></li>
+                        <li><a href="outeam.html" class="dropdown-link" style="border-bottom: none;">Our Team</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="SingleBlog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <div class="search-container">
+                        <a href="#" class="nav-link search-icon">
+                            <i class="icon fa fa-search"></i>
+                        </a>
+                        <input type="text" class="search-input" placeholder="Search...">
+                    </div>
+                </li>
+                <div class="profile-user">
+                    <img src="img/gclo.jpg" alt="" class="user-acc">
+                </div>
+            </ul>
+        </nav>
+        </header>
+    <section class="service-board">
+        <h1 class="service-h1">My Prifile</h1>
+        <p class="service-board-para">Home >> <span class="service-board-para-span">Customer Profile</span></p>
+    </section>
+    <section class="profile-main-container">
+        <div class="profile-personal-info">
+            <div class="profile-img-div">
+                <img src="img/gclo.jpg" alt="" class="profile-image">
+            </div>
+            <div class="profile-name-emaile">
+                <h2 class="profile-name">Lesley Laselow</h2>
+                <a class="profile-emaile">taxicar@gmail.com</a>
+            </div>
+            <ul class="profile-link-container">
+                <!-- <li><a class="my_profile_btn">My Profile</a></li> -->
+                <li><a href="my-booking.html"><i class="fa fa-calendar-check-o" aria-hidden="true"></i>  My Booking</a></li>
+                <li><a href="cancel-booking.html"><i class="fa fa-times-circle" aria-hidden="true"></i>Cancel Booking</a></li>
+                <li><a href="payment-history.html"><i class="fa fa-credit-card" aria-hidden="true"></i>Payment History</a></li>
+                <li><a href="loginform.html"><i class="fa fa-sign-out" aria-hidden="true"></i> LogOut</a></li>
+            </ul>
+        </div>
+
+        <div class="profile-complete-info">
+            <h2 class="profileInfo-h2">Profile Infos</h2>
+            <div class="first-form-group">
+                <div class="group-info">
+                    <label for="">First Name</label>
+                    <input type="text">
+                </div>
+                <div class="group-info">
+                    <label for="">Last Name</label>
+                    <input type="text">
+                </div>
+            </div>
+            <div class="first-form-group">
+                <div class="group-info">
+                    <label for="">Phone</label>
+                    <input type="tel">
+                </div>
+                <div class="group-info">
+                    <label for="">Email</label>
+                    <input type="email">
+                </div>
+            </div>
+            <div class="group-info address">
+                <label for="">Address</label> 
+                <input type="address">
+            </div>
+            <button disabled="disabled" class="profile-complete-info-btn">Save Changes</button>
+        </div>
+
+        <div class="change-pass">
+            <h2 class="change-pass-h2">Change Password</h2>
+            <div class="pass-group">
+                <label for="">Old Password</label>
+                <input type="password" placeholder="Old Password">
+            </div>
+            <div class="pass-group">
+                <label for="">New Password</label>
+                <input type="password" placeholder="New Password">
+            </div>
+            <div class="pass-group">
+                <label for="">Re-type Password</label>
+                <input type="password" placeholder="Re-type Password">
+            </div>
+            <button disabled="disabled" class="profile-complete-info-btn">Save Changes</button>
+        </div>
+    </section>
+
+    <footer class="footer-main">
+        <div class="taxicolor"></div>
+        <div class="footer-columns">
+            <div class="footer-column-1">
+                <div class="footer-logo-container">
+                    <div class="footer-logo">
+                        <img src="img/placeholders/car-placeholder.svg" alt="" class="footer-log-img">
+                    </div>
+                    <h2 class="logo-text"><span>T</span>ax<span>I</span>car</h2>
+                </div>
+                <div class="footer-column-1-contents">
+                    <p class="column-1-content-p">Taxicar transport service has come to ease movement.<br>Say no to time wastege forever. Feel free to check our insights.</p>
+                    <ul class="column-1-content-ul">
+                        <li> <a href="tel:+237621386380"><i class="fa fa-phone"></i>+237 621 386 380</a></li>
+                        <li> <a><i class="fa fa-map-marker"></i>Mile 17 Road Cameroon </a></li>
+                        <li><a><i class="fa fa-envelope-o"></i>www.Taxicar.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-column-2">
+              <h2 class="column-2-h2">Quick Links</h2>
+              <ul class="column-2-content-ul">
+                  <li><a href="Taxi.html"><i class="fa fa-arrow-right"></i> Our Taxis</a></li>
+                  <li><a href="taxirating.html"><i class="fa fa-arrow-right"></i> Our Taxi Rate</a></li>
+                  <li><a href="outeam.html"><i class="fa fa-arrow-right"></i> Our Team</a></li>
+                  <li><a href="drivers.html"><i class="fa fa-arrow-right"></i> Our Driver</a></li>
+                  <li><a href="Drivers_Registration_form.html"><i class="fa fa-arrow-right"></i> Become A Driver</a></li>
+              </ul>
+            </div>
+            <div class="footer-column-2 column-22">
+              <h2 class="column-2-h2" >Support center </h2>
+              <ul class="column-2-content-ul">
+                  <li><a href="bookaride.html"><i class="fa fa-arrow-right"></i> Book A Ride</a></li>
+                  <li><a href="contact.html"><i class="fa fa-arrow-right"></i> Contact Us</a></li>
+                  <li><a href="single_services.html"><i class="fa fa-arrow-right"></i> Our Services</a></li>
+
+              </ul>
+            </div>
+            <div class="footer-column-4">
+                <h2 class="column-2-h2">Newsletter</h2>
+                <p class="column-1-content-p" >Help us improvert our services by leaving a comment and raiting.</p>
+                <input type="email" placeholder="-------Your Email-------"><br>
+                <button type="submit" class="subscribe-btn">SUBSCRIBE NOW</button>
+                <div class="footer-raitings">
+                  <h2 class="reting-text">Ratings/Feedback</h2>
+                  <div class="raiting-stars">
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star checked"></i>
+                  <i class="fa fa-star"></i>
+                  <i class="fa fa-star"></i>
+                  </div>
+                  <div class="raiting-comments">
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p19.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Kelly Moroni</h4>
+                                <p class="client-says">I will love another ride next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p21.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Frankline Kurts</h4>
+                                <p class="client-says">You are my one I'll come next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one">
+                                <img src="pixicar/p22.jpg" alt="" class="client-one-img">
+                            </div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Micky Perez</h4>
+                                <p class="client-says">Now i go to work really sharp thanks</p>
+                            </div>
+                        </div>
+                      
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class="taxicolo">
+            TaxIcar&COPY;copyright2025 allright reserved.
+        </div>
+    </footer>
+</body>
+</html>

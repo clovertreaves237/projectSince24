@@ -1,0 +1,88 @@
+/* Moved out of taxirating.html (was an inline <style> block) in Phase 2. */
+
+:root {
+  --yellow: #ffbb00;
+  --black: #222222;
+  --dark: #111;
+  --light-gray: #f9f9f9;
+  --white: #fff;
+  --transition: 0.3s ease;
+}
+
+
+
+/* TAXI RATE */
+.taxi-rate {
+ margin-top: 6rem;
+  background: var(--white);
+  text-align: center;
+}
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  width: 80px;
+  height: 3px;
+  background: var(--yellow);
+  display: block;
+  margin: 0.5rem auto 0;
+}
+
+.packages {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+.package-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+}
+.package-card img {
+  width: 100%;
+  height: 100%;
+}
+.package-card h3 {
+  margin: 1rem 0 0.5rem;
+  color: var(--black);
+}
+.payment {
+  color: #ffbb00;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.featuresull {
+  list-style: none;
+  text-align: left;
+  padding: 0 1.5rem;
+  flex-grow: 1;
+}
+.featuresull li {
+  margin: 0.5rem 0;
+}
+.btn-t {
+  display: inline-block;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1.5rem;
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-t:hover {
+  opacity: 0.9;
+  background-color: #111;
+  color: #fff;
+}

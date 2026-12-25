@@ -1,0 +1,117 @@
+---
+title: Driver Portal
+styles: [pages.css]
+map: true
+scripts: [js/driver-portal.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">Driver Portal</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Driver Portal</span></p>
+</section>
+
+<section class="portal">
+    <div class="portal-must" role="note">
+        <h2><i class="fa fa-exclamation-circle" aria-hidden="true"></i> Every Taxica driver must complete this profile</h2>
+        <p>You <strong>cannot receive bookings</strong> until <strong>all required fields</strong> are filled in and Taxica has verified your documents. Fields marked <span class="req">*</span> are required.</p>
+    </div>
+
+    <p class="sample-data-note"><strong>Not connected yet:</strong> there are no driver accounts yet, so choose your name below (demo sign-in). Your details are saved <strong>on this device only</strong> and photos are not uploaded anywhere. A backend is needed to send them to Taxica.</p>
+
+    <p class="route-ok" id="registered-note" hidden><strong>Thanks for registering.</strong> Driver accounts are not connected yet, so nothing was saved. Once Taxica adds you to the list below, choose your name and complete every required field.</p>
+
+    <div class="portal-signin">
+        <label for="portal-driver">I am</label>
+        <select id="portal-driver">
+            <option value="">Choose your name…</option>
+            {%- for d in drivers %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+        </select>
+        <p class="step-hint">New driver? <a href="Drivers_Registration_form.html">Register first</a>. Taxica then adds you to this list.</p>
+    </div>
+
+    <div id="portal-body" hidden>
+        <div class="portal-status" id="portal-status" role="status" aria-live="polite">
+            <div class="progress"><span id="progress-bar"></span></div>
+            <p id="progress-text"></p>
+        </div>
+
+        <form id="portal-form" class="portal-form" data-validate data-custom-submit novalidate>
+            <fieldset class="portal-section">
+                <legend>1. Personal details</legend>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-fullName">Full name <span class="req">*</span></label><input type="text" id="pf-fullName" name="fullName" autocomplete="name" required></div>
+                    <div class="trip-field"><label for="pf-phone">Phone <span class="req">*</span></label><input type="tel" id="pf-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XXX XXX" required data-phone></div>
+                </div>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-email">E-mail <span class="req">*</span></label><input type="email" id="pf-email" name="email" autocomplete="email" required></div>
+                    <div class="trip-field"><label for="pf-dob">Date of birth <span class="req">*</span></label><input type="date" id="pf-dob" name="dob" required data-not-future data-min-age="18"></div>
+                </div>
+                <fieldset class="auth-radio-group" data-group="Gender">
+                    <legend>Gender <span class="req">*</span></legend>
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                </fieldset>
+                <div class="trip-field"><label for="pf-photo">Profile photo <span class="req">*</span></label><input type="file" id="pf-photo" name="photo" accept="image/*" required data-max-mb="5"><small class="file-note" data-file-note="photo"></small></div>
+            </fieldset>
+
+            <fieldset class="portal-section">
+                <legend>2. Driving licence</legend>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-licenceNumber">Licence number <span class="req">*</span></label><input type="text" id="pf-licenceNumber" name="licenceNumber" required></div>
+                    <div class="trip-field"><label for="pf-licenceExpiry">Expiry date <span class="req">*</span></label><input type="date" id="pf-licenceExpiry" name="licenceExpiry" required data-not-past data-label="Licence expiry date"></div>
+                </div>
+                <div class="trip-field"><label for="pf-licencePhoto">Photo of your licence <span class="req">*</span></label><input type="file" id="pf-licencePhoto" name="licencePhoto" accept="image/*" required data-max-mb="5"><small class="file-note" data-file-note="licencePhoto"></small></div>
+            </fieldset>
+
+            <fieldset class="portal-section">
+                <legend>3. Vehicle</legend>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-vehicleModel">Make and model <span class="req">*</span></label><input type="text" id="pf-vehicleModel" name="vehicleModel" placeholder="e.g. Toyota Corolla" required></div>
+                    <div class="trip-field"><label for="pf-plate">Plate number <span class="req">*</span></label><input type="text" id="pf-plate" name="plate" required></div>
+                </div>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-colour">Colour <span class="req">*</span></label><input type="text" id="pf-colour" name="colour" required></div>
+                    <div class="trip-field"><label for="pf-seats">Passenger seats <span class="req">*</span></label><input type="number" id="pf-seats" name="seats" min="1" max="8" inputmode="numeric" required></div>
+                </div>
+                <div class="trip-field"><label for="pf-vehiclePhoto">Photo of the vehicle <span class="req">*</span></label><input type="file" id="pf-vehiclePhoto" name="vehiclePhoto" accept="image/*" required data-max-mb="5"><small class="file-note" data-file-note="vehiclePhoto"></small></div>
+            </fieldset>
+
+            <fieldset class="portal-section">
+                <legend>4. Where and when you drive</legend>
+                <div class="trip-field"><label for="pf-areas">Areas / routes you drive <span class="req">*</span></label><input type="text" id="pf-areas" name="areas" placeholder="e.g. Mile 17, Molyko, Buea Town" required><small class="file-note">Riders choose their own pick-up and drop-off; this helps them find you.</small></div>
+                <fieldset class="days-group" data-group="Working days">
+                    <legend>Working days <span class="req">*</span></legend>
+                    {%- set dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] %}
+                    {%- for n in [1, 2, 3, 4, 5, 6, 0] %}
+                    <label><input type="checkbox" name="days" value="{{ n }}"{% if loop.first %} data-group-required{% endif %}> {{ dayNames[n] }}</label>
+                    {%- endfor %}
+                </fieldset>
+                <div class="trip-row">
+                    <div class="trip-field"><label for="pf-hoursStart">Start time <span class="req">*</span></label><input type="time" id="pf-hoursStart" name="hoursStart" required></div>
+                    <div class="trip-field"><label for="pf-hoursEnd">End time <span class="req">*</span></label><input type="time" id="pf-hoursEnd" name="hoursEnd" required data-after="#pf-hoursStart"></div>
+                </div>
+            </fieldset>
+
+            <fieldset class="portal-section">
+                <legend>5. Declaration</legend>
+                <label class="auth-check"><input type="checkbox" name="declaration" required data-label="The declaration"> I confirm these details are true and I agree that Taxica may check my documents. <span class="req">*</span></label>
+            </fieldset>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <div class="step-nav">
+                <button type="button" class="ghost-btn" id="save-draft"><i class="fa fa-floppy-o" aria-hidden="true"></i> Save draft</button>
+                <button type="submit" class="book-button"><i class="fa fa-paper-plane" aria-hidden="true"></i> Submit profile</button>
+            </div>
+        </form>
+
+        <section class="portal-section portal-online" aria-labelledby="online-title">
+            <h2 id="online-title">Go online</h2>
+            <p id="online-text" class="step-hint">Complete and submit your profile first.</p>
+            <div class="trip-actions">
+                <button type="button" class="book-button" id="go-online" disabled><i class="fa fa-crosshairs" aria-hidden="true"></i> Go online (share my location)</button>
+                <button type="button" class="ghost-btn" id="go-offline" disabled>Go offline</button>
+            </div>
+            <div id="portal-map" class="booking-map portal-map" role="region" aria-label="Map: your position while online"></div>
+            <p class="map-hint">If your location can't be found, tap the map to set where you are, then press Go online.</p>
+        </section>
+    </div>
+</section>

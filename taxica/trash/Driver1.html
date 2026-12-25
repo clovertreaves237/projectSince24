@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxica - Driver</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero Section */
+        .rider-hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x1080') center/cover no-repeat;
+            color: #fff;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .rider-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .rider-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .app-btn {
+            display: flex;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        
+        .app-btn img {
+            width: 30px;
+            margin-right: 10px;
+        }
+        
+        /* Ride Options Section */
+        .ride-options {
+            padding: 80px 0;
+        }
+        
+        .ride-options h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .option-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .option-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .option-content {
+            padding: 25px;
+        }
+        
+        .option-content h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        /* Safety Section */
+        .safety {
+            background-color: #f8f8f8;
+            padding: 80px 0;
+        }
+        
+        .safety-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .safety-content {
+            flex: 1;
+        }
+        
+        .safety-image {
+            flex: 1;
+        }
+        
+        .safety-image img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .safety h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        
+        .safety-features {
+            margin-top: 30px;
+        }
+        
+        .safety-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .safety-feature img {
+            width: 30px;
+            margin-right: 15px;
+        }
+        
+        /* Cities Section */
+        .cities {
+            padding: 80px 0;
+        }
+        
+        .cities h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+        }
+        
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .city-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .city-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .city-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+    </style>
+    <section class="rider-hero">
+        <div class="container">
+            <h1>Get in the driver's seat and get paid</h1>
+            <p>Drive on the platform with the largest network of active riders.</p>
+            <div class="download-buttons">
+                <a href="#" class="app-btn">
+                    <img src="" alt="App Store">
+                    <span>Download App</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="ride-options">
+        <div class="container">
+            <h2>Your ride, your choice</h2>
+            <div class="options-grid">
+                <div class="option-card">
+                    <img src="" alt="TaxicaX">
+                    <div class="option-content">
+                        <h3>TaxicaX</h3>
+                        <p>Affordable, everyday rides</p>
+                    </div>
+                </div>
+                <div class="option-card">
+                    <img src="" alt="TaxicaXL">
+                    <div class="option-content">
+                        <h3>TaxicaXL</h3>
+                        <p>Rides for groups up to 6</p>
+                    </div>
+                </div>
+                <div class="option-card">
+                    <img src="" alt="Taxica Comfort">
+                    <div class="option-content">
+                        <h3>Taxica Comfort</h3>
+                        <p>Newer cars with extra legroom</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="safety">
+        <div class="container safety-container">
+            <div class="safety-content">
+                <h2>Your safety is our priority</h2>
+                <p>Whether you're riding in the backseat or driving, Taxica is committed to your safety. With features like 24/7 support, an emergency assistance button, and driver background checks, we're dedicated to helping to keep you safe every step of the way.</p>
+                
+                <div class="safety-features">
+                    <div class="safety-feature">
+                        <img src="" alt="Safety feature">
+                        <div>
+                            <h3>24/7 support</h3>
+                            <p>Our support team is available around the clock to help you.</p>
+                        </div>
+                    </div>
+                    <div class="safety-feature">
+                        <img src="" alt="Safety feature">
+                        <div>
+                            <h3>Emergency assistance</h3>
+                            <p>Get help with the push of a button in the app.</p>
+                        </div>
+                    </div>
+                    <div class="safety-feature">
+                        <img src="" alt="Safety feature">
+                        <div>
+                            <h3>Driver screening</h3>
+                            <p>All drivers must pass a background check before driving.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="safety-image">
+                <img src="" alt="Safety first">
+            </div>
+        </div>
+    </section>
+    
+    <section class="cities">
+        <div class="container">
+            <h2>Available in cities worldwide</h2>
+            <div class="city-grid">
+                <div class="city-card">
+                    <img src="" alt="New York">
+                    <h3>New York</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="London">
+                    <h3>London</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Paris">
+                    <h3>Paris</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Tokyo">
+                    <h3>Tokyo</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Sydney">
+                    <h3>Sydney</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Dubai">
+                    <h3>Dubai</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Singapore">
+                    <h3>Singapore</h3>
+                </div>
+                <div class="city-card">
+                    <img src="" alt="Berlin">
+                    <h3>Berlin</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

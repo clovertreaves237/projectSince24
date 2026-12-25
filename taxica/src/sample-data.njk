@@ -1,0 +1,12 @@
+---
+permalink: js/sample-data.js
+layout: false
+eleventyExcludeFromCollections: true
+---
+// GENERATED at build time from src/_data/drivers.js and src/_data/site.js.
+// When the backend exists, pages should fetch drivers and live status from its API instead.
+window.TAXICA_DATA = {
+  demoMode: {{ site.demoMode | dump | safe }},
+  currency: {{ site.currency | dump | safe }},
+  drivers: {{ drivers | dump | safe }}
+};

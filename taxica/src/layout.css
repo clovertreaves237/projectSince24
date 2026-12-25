@@ -1,0 +1,481 @@
+/* =========================================================
+   layout.css: MOBILE-FIRST layout for every page
+   ---------------------------------------------------------
+   Loaded last. Base rules = phones. Wider screens are added with
+   min-width queries only:
+     600px   large phones / small tablets
+     768px   tablets
+     1024px  laptops (full desktop menu)
+     1200px  wide desktops (original overlapping card layouts)
+   Colours, fonts and decoration stay in style.css and the page CSS files;
+   this file only decides sizes, columns and positions.
+   ========================================================= */
+
+img { max-width: 100%; }
+main { display: block; }
+
+/* =========================================================
+   1. HEADER / MENU
+   ========================================================= */
+.navbar { padding: .6rem 1rem; }
+.nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.logo { width: 48px; height: 48px; }
+.logo-text { font-size: 1.4rem; }
+
+.nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    color: #333;
+    background: none;
+    border: 2px solid #333;
+    border-radius: .5rem;
+    cursor: pointer;
+}
+
+.nav-list {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    padding: .5rem 0 1rem;
+}
+body.nav-open .nav-list { display: flex; }
+.nav-item { width: 100%; border-top: 1px solid #eee; }
+
+.nav-link,
+button.nav-link {
+    width: 100%;
+    padding: .8rem .5rem;
+    justify-content: space-between;
+    font: inherit;
+    font-size: 1rem;
+    color: #333;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+.nav-link[aria-current="page"], .dropdown-link[aria-current="page"], .secondary-dropdown-link[aria-current="page"] { color: #d4a800; font-weight: 600; }
+
+/* Submenus: hidden until tapped */
+.dropdown-menu,
+ul.secondaey-dropdown-menu {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+    min-width: 0;
+    height: auto !important;
+    padding: 0 0 .5rem 1rem;
+    border-radius: 0;
+}
+.has-dropdown.open > .dropdown-menu,
+.has-dropdown.open > ul.secondaey-dropdown-menu { display: block; }
+.has-dropdown.open > .dropdown-toggle .fa-chevron-down { transform: rotate(180deg); }
+.has-dropdown.open > .dropdown-toggle .fa-chevron-right { transform: rotate(90deg); }
+i.fa-chevron-right,
+a.se-nav-link-right i.fa-chevron-right { position: static; right: auto; }
+.dropdown-link, a.secondary-dropdown-link { padding: .6rem .5rem; }
+
+.nav-item-search { display: none; }   /* search is not connected yet; shown on desktop as before */
+.book-taxi { justify-content: center; margin-top: .6rem; width: 100%; }
+.profile-user { display: block; margin: .6rem 0; }
+
+@media (min-width: 1024px) {
+    .navbar { padding: 1rem 2rem; }
+    .logo { width: 70px; height: 70px; }
+    .logo-text { font-size: 1.8rem; }
+    .nav-toggle { display: none; }
+
+    .nav-list {
+        display: flex;
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        margin-left: 1rem;
+    }
+    .nav-item { width: auto; border-top: none; }
+    .nav-link, button.nav-link { width: max-content; padding: .5rem 1rem; justify-content: flex-start; gap: .3rem; }
+    .nav-link:hover, button.nav-link:hover { color: #ffd700; }
+
+    .dropdown-menu {
+        position: absolute;
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        min-width: 200px;
+        padding: .5rem 0;
+        border-radius: .7rem;
+    }
+    ul.secondaey-dropdown-menu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        min-width: 200px;
+        padding: .5rem 0;
+        border-radius: .6rem;
+    }
+    .nav-item:hover > .dropdown-menu,
+    .nav-item:focus-within > .dropdown-menu,
+    .has-dropdown.open > .dropdown-menu,
+    li.secondary-nav-item:hover > ul.secondaey-dropdown-menu,
+    li.secondary-nav-item:focus-within > ul.secondaey-dropdown-menu,
+    .has-dropdown.open > ul.secondaey-dropdown-menu { opacity: 1; visibility: visible; }
+    .dropdown-link, a.secondary-dropdown-link { padding: .5rem 1rem; }
+    button.secondar-nav-link { width: 100%; justify-content: space-between; }
+    .has-dropdown.open > .dropdown-toggle .fa-chevron-right { transform: none; }
+
+    .nav-item-search { display: block; }
+    .book-taxi { width: auto; margin-top: 0; }
+    .profile-user { margin: 0; }
+}
+
+/* =========================================================
+   2. BANNERS (all pages)
+   ========================================================= */
+section.service-board,
+section.homepage-board {
+    height: auto;
+    min-height: 55vh;
+    margin-top: 0;
+    padding: 96px 1rem 2.5rem;
+    text-align: center;
+}
+h1.service-h1, h1.homepage-h1 { margin-top: 0; }
+h1.service-h1 { font-size: 1.8rem; }
+h2.homepage-h2 { font-size: 2rem; }
+p.homepage-board-para { font-size: 1rem; }
+a.read_more-link, a.learn_more-link { font-size: 1rem; }
+
+@media (min-width: 768px) {
+    h1.service-h1 { font-size: 2.2rem; }
+    h2.homepage-h2 { font-size: 2.5rem; }
+    p.homepage-board-para { font-size: 20px; }
+    a.read_more-link, a.learn_more-link { font-size: 20px; }
+}
+@media (min-width: 1024px) {
+    section.service-board,
+    section.homepage-board { height: 90vh; min-height: 0; margin-top: 22px; padding: 0 1rem; }
+    h1.service-h1 { margin-top: 95px; font-size: 2em; }
+    h1.homepage-h1 { margin-top: 85px; }
+    h2.homepage-h2 { font-size: 3rem; }
+}
+
+/* =========================================================
+   3. BOOKING FORM (Home + Book A Ride)
+   ========================================================= */
+.booking-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: calc(100% - 2rem);
+    padding: 20px;
+    padding-top: 50px;
+    top: 0;               /* phones: below the banner, so it never covers the banner buttons */
+    margin-top: 1.5rem;
+}
+@media (min-width: 600px) {
+    .booking-form { top: -3rem; margin-top: 0; }
+}
+.booking-form .form-status { grid-column: 1 / -1; }
+.book-button-container { justify-content: center; }
+.book-button { width: 100%; }
+
+@media (min-width: 600px) {
+    .booking-form { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .book-button { width: auto; }
+}
+@media (min-width: 1024px) {
+    .booking-form { grid-template-columns: repeat(4, 1fr); padding: 30px; padding-top: 50px; top: -4rem; }
+    .book-button-container { justify-content: flex-end; }
+}
+
+/* =========================================================
+   4. HOME SECTIONS
+   ========================================================= */
+section.about-first-section.home-phone-section { flex-direction: column; align-items: center; margin: 2rem auto; gap: 1.5rem; }
+h3.about-first-section-h3, section.home-phone-section h3.about-first-section-h3 { font-size: 1.9rem; line-height: 1.2; }
+li.first-section-ul-li, p.about-first-section-para { font-size: 1.05rem; }
+section.about-second-section, section.taxiColor-section { width: 100%; }
+h3.about-second-section-h3 { font-size: 1.9rem; text-align: center; }
+section.home-cta h2.individualContent-h2 { font-size: 1.6rem; }
+section.home-cta h2.telephoneAndlink-h2 a.tel-link { font-size: 1.4rem; }
+
+@media (min-width: 1024px) {
+    section.about-first-section.home-phone-section { flex-direction: row; align-items: stretch; max-width: 76rem; margin: 4rem auto; }
+    section.home-phone-section > div { flex: 1 1 0; }
+    h3.about-first-section-h3, section.home-phone-section h3.about-first-section-h3 { font-size: 2.4rem; }
+    li.first-section-ul-li, p.about-first-section-para { font-size: 1.3rem; }
+    h3.about-second-section-h3 { font-size: 3rem; }
+    section.home-cta h2.individualContent-h2 { font-size: 2.4rem; }
+    section.home-cta h2.telephoneAndlink-h2 a.tel-link { font-size: 2rem; }
+}
+
+/* =========================================================
+   5. SERVICE CARDS (Home, Services)
+   Phones/tablets: simple stacked cards. Wide screens: the original
+   design with the photo sticking out above each card.
+   ========================================================= */
+h2.services-intro-h2 { font-size: 1.8rem; padding: 0 1rem; }
+div.services-container-1 { flex-direction: column; gap: 2rem; margin: 2rem 1rem 0; }
+div.transport-services { width: 100%; height: auto; padding: 16px; }
+div.services-img { position: static; width: 100%; height: 200px; top: auto; left: auto; }
+div.each-services { position: static; bottom: auto; margin-top: 1rem; }
+.services-btn.first, .services-btn.second, .services-btn.third,
+.services-btn.fourth, .services-btn.fifth, .services-btn.sixth { top: 0; }
+a.services-btn { margin-top: 1rem; }
+
+@media (min-width: 768px) {
+    h2.services-intro-h2 { font-size: 2.5rem; }
+    div.services-container-1 { flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 2.5rem 2rem 0; }
+    div.transport-services { flex: 1 1 calc(50% - 25px); max-width: 30rem; }
+}
+@media (min-width: 1200px) {
+    div.services-container-1 { flex-wrap: nowrap; margin: 150px 60px 0 60px; gap: 25px; }
+    div.transport-services { flex: 0 1 50%; max-width: none; height: 400px; padding: 20px; }
+    div.services-img { position: relative; top: -120px; left: 2px; width: 330px; max-width: 100%; height: 215px; }
+    div.each-services { position: relative; bottom: 110px; margin-top: 0; }
+    a.services-btn { margin-top: 30px; }
+    .services-btn.first, .services-btn.fourth, .services-btn.sixth { top: -20px; }
+    .services-btn.second, .services-btn.third { top: 20px; }
+    .services-btn.fifth { top: 22px; }
+}
+
+/* =========================================================
+   6. SINGLE SERVICE PAGE
+   ========================================================= */
+div.single-services-container-2 {
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    top: 0;
+    margin: 2rem 0;
+    padding: 0 1rem;
+}
+div.single-services-sub-container-2 { order: -1; }      /* article first on phones, list after */
+div.single-service-img { width: 100%; height: auto; }
+img.Single-services-img { height: auto; }
+p.single-services-para { width: 100%; }
+h2.single-services-h2 { margin: 1.5rem 0 1rem; font-size: 1.5rem; }
+div.single-services-sub-container-2-1 { flex-direction: column; }
+div.single-services-sub-container-2-1-img { width: 100%; height: auto; }
+img.Single-services-img-sub { height: auto; }
+li.single-list-link::after { width: 100%; }
+a.download-link { width: 100%; max-width: 300px; }
+
+@media (min-width: 768px) {
+    div.single-services-sub-container-2-1 { flex-direction: row; }
+    div.single-services-sub-container-2-1-img { flex: 1; }
+}
+@media (min-width: 1024px) {
+    div.single-services-container-2 { flex-direction: row; align-items: flex-start; gap: 2rem; max-width: 76rem; margin: 3rem auto; }
+    div.single-services-sub-container-2 { order: 0; flex: 1; }
+    div.single-services-sub-container-1 { flex: 0 0 22rem; }
+    h2.single-services-h2 { margin: 35px 0 45px 0; font-size: 1.9rem; }
+}
+
+/* =========================================================
+   7. BLOG SINGLE
+   ========================================================= */
+div.blog-single-container { flex-direction: column; top: 0; left: 0; margin: 2rem 0; padding: 0 1rem; gap: 2rem; }
+div.blog-single-container-left { width: 100%; left: 0; }
+div.blog-single-container-right { width: 100%; top: 0; padding: 0; }
+div.blog-single-first-img { height: auto; }
+img.first-img { height: auto; }
+div.blog-single-for-first-img { flex-wrap: wrap; gap: .5rem 1rem; }
+div.blog-single-group-1 { flex-wrap: wrap; }
+div.blog-single-group-1-img { width: 100%; max-width: 300px; }
+div.blog-single-group-1-img:empty { display: none; }   /* the two decorative boxes have no image yet */
+div.group-2-img { top: 0; margin-bottom: .5rem; }
+div.blog-single-tages { height: auto; flex-wrap: wrap; gap: .5rem; }
+a.links-for-tages { margin-left: 0; }
+div.blog-single-group-2 { width: 100%; }
+div.sub-blog-single { flex-direction: column; height: auto; }
+div.group-2-sub-div, div.comments-1-feeds, div.comments-2-feeds { width: 100%; }
+div.comments-1, div.comments-2 { height: auto; }
+div.comments-2 { left: 0; width: 100%; padding-left: 1.5rem; }
+div.comments-1-img, div.comments-2-img { flex: 0 0 64px; width: 64px; height: 64px; top: 0; }
+div.blog-single-comments-label-container { flex-direction: column; gap: 0; }
+.blog-single-comments-form-label, .blog-single-comments-form-label-3 { display: flex; flex-direction: column; width: 100%; margin-bottom: .8rem; }
+form.blog-single-comments-form-form { height: auto; }
+form.blog-single-comments-form-form textarea { height: auto; }
+button.blog-single-comments-form-btn { width: 100%; }
+div.container-right-group-1, div.container-right-group-2, div.container-right-group-3,
+div.container-sub-tag, div.comments-share { height: auto; }
+div.comments-3 { height: auto; }
+div.comments-3-img { flex: 0 0 64px; width: 64px; height: 64px; }
+form.right-group-1-searchbar { flex-wrap: wrap; height: auto; }
+form.right-group-1-searchbar .form-status, form.right-group-1-searchbar .field-error { width: 100%; }
+
+@media (min-width: 768px) {
+    div.sub-blog-single { flex-direction: row; }
+    div.blog-single-group-1-img:empty { display: block; }
+    div.group-2-img { top: 20px; margin-bottom: 0; }
+    div.blog-single-comments-label-container { flex-direction: row; gap: 20px; }
+    button.blog-single-comments-form-btn { width: 30%; min-width: 12rem; }
+    div.comments-2 { padding-left: 10px; left: 40px; width: 95%; }
+    div.comments-1-img, div.comments-2-img { flex-basis: 130px; width: 130px; height: 130px; }
+}
+@media (min-width: 1024px) {
+    div.blog-single-container { flex-direction: row; align-items: flex-start; max-width: 80rem; margin: 3rem auto; }
+    div.blog-single-container-left { flex: 0 0 62%; }
+    div.blog-single-container-right { flex: 1; }
+}
+
+/* =========================================================
+   8. FOOTER
+   ========================================================= */
+footer.footer-main { width: 100%; height: auto; bottom: 0; margin-top: 4rem; }
+div.footer-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: auto;
+    margin: 2.5rem 1.2rem;
+}
+div.footer-column-1, div.footer-column-2, div.footer-column-4 {
+    width: auto;
+    height: auto;
+    top: 0;
+    left: 0;
+}
+div.footer-column-2 { gap: 1rem; }
+div.column-22 { left: 0; }
+div.footer-column-4 input { width: 100%; }
+div.footer-raitings { height: auto; align-items: flex-start; }
+h2.reting-text { padding: 0 2rem; }
+div.raiting-comments { height: auto; margin-top: 0; }
+div.raiting-stars { top: 0; }
+div.first-comment { left: 0; }
+div.taxicolo { position: static; width: 100%; text-align: center; padding: 0 1rem; }
+.newsletter-form { display: flex; flex-direction: column; gap: 8px; }
+
+@media (min-width: 768px) {
+    div.footer-columns { grid-template-columns: repeat(2, 1fr); margin: 3rem 2rem; }
+}
+@media (min-width: 1200px) {
+    div.footer-columns { grid-template-columns: 1.3fr 1fr 1fr 1.7fr; max-width: 80rem; margin: 3.5rem auto; padding: 0 2rem; }
+    div.footer-raitings { align-items: center; }
+}
+
+/* =========================================================
+   9. ACCOUNT PAGES (My Booking, Cancel Booking, Payment History)
+   ========================================================= */
+.booking-section2, .history-section2 { flex-direction: column; gap: 1.5rem; margin: 2rem 1rem; }
+.profile { width: 100%; height: auto; margin-top: 0; }
+.profile .profile-image { line-height: 1.4; }          /* fixes the overlapping name */
+.my-bookings, .my-history { width: 100%; height: auto; margin: 0; padding: 1rem; }
+.small-nav { flex-wrap: wrap; gap: .8rem; align-items: center; }
+.small-nav h1 { font-size: 1.5rem; }
+.space { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.small-nav input { margin: 0; max-width: 100%; }
+.table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table table { width: 100%; min-width: 560px; border-collapse: collapse; }
+table td, table th { padding: .8rem; text-align: left; vertical-align: middle; }
+.car-info { line-height: 1.3; align-items: center; gap: .6rem; padding-top: 0; }
+.car-info .image-content { margin-top: 0; font-size: 1rem; line-height: 1.3; }
+
+@media (min-width: 1024px) {
+    .booking-section2, .history-section2 { flex-direction: row; align-items: flex-start; max-width: 80rem; margin: 4rem auto; padding: 0 2rem; }
+    .profile { flex: 0 0 18rem; }
+    .my-bookings, .my-history { flex: 1; min-width: 0; padding: 1.4rem; }
+    table td, table th { padding: 1rem 1.2rem; }
+}
+
+/* =========================================================
+   10. MY PROFILE
+   ========================================================= */
+section.profile-main-container { flex-direction: column; gap: 1.5rem; min-height: 0; margin: 2rem 1rem; }
+div.profile-personal-info, div.profile-complete-info, div.change-pass,
+form.profile-complete-info, form.change-pass {
+    width: 100%;
+    height: auto;
+    padding: 1.2rem;
+}
+div.profile-personal-info { display: flex; flex-direction: column; align-items: center; }
+div.profile-img-div { top: 0; left: 0; }
+div.profile-name-emaile { left: 0; width: 100%; }
+h2.profileInfo-h2 { margin: 0 0 .5rem; left: 0; }
+div.first-form-group { flex-direction: column; gap: 0 1rem; }
+div.group-info input, div.pass-group input { width: 100%; }
+div.address { margin-bottom: 1rem; }
+button.profile-complete-info-btn { margin-top: .5rem; cursor: pointer; }
+
+@media (min-width: 768px) {
+    div.first-form-group { flex-direction: row; }
+    div.first-form-group > .group-info { flex: 1; }
+}
+@media (min-width: 1024px) {
+    section.profile-main-container { flex-direction: row; align-items: stretch; max-width: 80rem; margin: 4rem auto; padding: 0 2rem; }
+    div.profile-personal-info { flex: 0 0 16rem; }
+    form.profile-complete-info { flex: 1 1 28rem; }
+    form.change-pass { flex: 0 0 17rem; }
+}
+
+/* =========================================================
+   11. AUTH PAGES (login, customer & driver registration)
+   ========================================================= */
+div.customer-register-container,
+div.login-form-container,
+div.driver-registration-form { height: auto; min-height: 100vh; padding: 2rem 1rem; }
+
+/* =========================================================
+   12. TEAM, RATES, TAXI DETAILS (page CSS files)
+   ========================================================= */
+.team { padding: 3rem 1rem; }
+h2.heading-team { font-size: 1.9rem; }
+.team-grid { grid-template-columns: 1fr; width: 100%; max-width: 76rem; }
+@media (min-width: 600px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(4, 1fr); } h2.heading-team { font-size: 2.4rem; } }
+
+.taxi-rate { margin-top: 3rem; padding: 0 1rem; }
+.section-title { font-size: 1.8rem; }
+.packages { flex-wrap: wrap; }
+@media (min-width: 1024px) { .taxi-rate { margin-top: 6rem; } .section-title { font-size: 2.2rem; } }
+
+.taxi-service { padding: 2.5rem 1rem; }
+.taxi-details { flex-direction: column; gap: 1.5rem; align-items: stretch; }
+.key-information h2 { font-size: 1.7rem; }
+.newhead { margin-top: 2.5rem; }
+.text { font-size: 1.8rem; }
+.new-taxi .row { padding: 0 1rem; }
+.new-taxi .taxi-card { max-width: 100%; }
+.text-box { margin: 0 1rem; }
+@media (min-width: 768px) {
+    .taxi-details { flex-direction: row; align-items: center; gap: 40px; }
+    .key-information h2 { font-size: 32px; }
+    .text { font-size: 40px; }
+    .newhead { margin-top: 100px; }
+}
+
+/* =========================================================
+   13. PHASE 1 PAGES (driver cards, contact, etc.)
+   ========================================================= */
+.sample-data-note { margin-left: 1rem; margin-right: 1rem; }
+@media (min-width: 1200px) { .sample-data-note { margin-left: auto; margin-right: auto; } }
+
+/* Newsletter caption is a <label> now; give it the footer paragraph colour */
+.newsletter-form label.column-1-content-p { color: var(--color-3); font-size: 17px; font-weight: 100; opacity: .9; display: block; }

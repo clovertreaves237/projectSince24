@@ -1,0 +1,58 @@
+---
+title: Our Drivers
+styles: [pages.css]
+map: true
+scripts: [js/drivers-finder.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">Our Drivers</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Driver</span></p>
+</section>
+
+<p class="sample-data-note"><strong>About this list:</strong> these are Taxica's drivers. Vehicle, areas and working hours appear once each driver completes the <a href="driver-portal.html">Driver Portal</a>.{% if site.demoMode %} <strong>Demo mode:</strong> live status and map positions are simulated until drivers go online.{% endif %}</p>
+
+<section class="finder" aria-labelledby="finder-title">
+    <h2 id="finder-title" class="services-intro-h2" style="margin-bottom: 1rem;">Find A Driver</h2>
+    <form class="finder-form" id="finder-form">
+        <div class="trip-field">
+            <label for="f-area">Area or route</label>
+            <input type="search" id="f-area" name="area" placeholder="e.g. Molyko">
+        </div>
+        <div class="trip-field">
+            <label for="f-date">Date</label>
+            <input type="date" id="f-date" name="date">
+        </div>
+        <div class="trip-field">
+            <label for="f-time">Time</label>
+            <input type="time" id="f-time" name="time">
+        </div>
+        <button type="button" class="chip-btn" id="f-near"><i class="fa fa-crosshairs" aria-hidden="true"></i> Nearest to me</button>
+        <label class="toggle-line" style="margin: 0;"><input type="checkbox" id="f-available" name="available" checked> Available only</label>
+    </form>
+    <p class="finder-count" id="finder-count" role="status" aria-live="polite"></p>
+
+    <div class="finder-layout">
+        {#- Cards are rendered at build time (works without JavaScript); the script adds live details and filters them. -#}
+        <ul class="driver-results" id="finder-results">
+            {%- for d in drivers %}
+            <li class="driver-result" data-driver="{{ d.id }}">
+                <a href="{{ 'driver-single.html' if loop.first else 'driver-' + d.id + '.html' }}" class="driver-finder-link">
+                    <img src="{{ d.photo }}" alt="" class="driver-result-img">
+                    <span class="driver-result-body">
+                        <strong>{{ d.name }}</strong> <small>{{ d.title }}</small><br>
+                        <span class="driver-result-meta" data-vehicle><i class="fa fa-car" aria-hidden="true"></i> Vehicle: awaiting the driver's details</span><br>
+                        <span class="driver-result-meta" data-areas><i class="fa fa-road" aria-hidden="true"></i> Areas: awaiting the driver's details</span><br>
+                        <span class="avail-badge" data-avail>Status unknown</span> <span class="demo-tag" data-demo hidden>demo</span>
+                    </span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
+        <div class="booking-map-wrap">
+            <div id="finder-map" class="booking-map" role="region" aria-label="Map of driver positions"></div>
+            <p class="map-hint">Green = available, orange = busy, grey = offline.{% if site.demoMode %} Demo positions are simulated.{% endif %}</p>
+        </div>
+    </div>
+
+    <p class="center-link" style="margin-top: 2rem;">Are you a Taxica driver? <a href="driver-portal.html" class="about-first-section-btn">Open The Driver Portal</a></p>
+</section>

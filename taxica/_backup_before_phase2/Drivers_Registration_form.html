@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <title>Taxicar — Driver Registration</title>
+</head>
+<body>
+    <!-- Uses the "Styling driver registration form" rules that were already in style.css.
+         Like the login and customer pages, this page has no site header.
+         Not connected to a backend yet; full validation comes in Phase 2. -->
+    <div class="driver-registration-form">
+        <form class="driver-form" action="#" method="post">
+            <h1 class="driver-form-h1">Driver Registration Form</h1>
+            <p class="driver-form-hint" style="margin-bottom: 1rem;">Drive with Taxicar. Tell us about you, your taxi and the routes you drive.</p>
+
+            <div class="driver-form-group">
+                <div class="formgroup">
+                    <label for="d-first">First Name</label>
+                    <input type="text" id="d-first" name="first_name" autocomplete="given-name" required>
+                </div>
+                <div class="formgroup">
+                    <label for="d-last">Last Name</label>
+                    <input type="text" id="d-last" name="last_name" autocomplete="family-name" required>
+                </div>
+            </div>
+
+            <div class="driver-form-group">
+                <div class="formgroup">
+                    <label for="d-phone">Phone</label>
+                    <input type="tel" id="d-phone" name="phone" autocomplete="tel" placeholder="+237 ..." required>
+                </div>
+                <div class="formgroup">
+                    <label for="d-email">E-mail</label>
+                    <input type="email" id="d-email" name="email" autocomplete="email" required>
+                </div>
+            </div>
+
+            <div class="formgroup-for-gender">
+                <label>Gender:</label>
+                <input type="radio" id="d-male" name="gender" value="male" required><label for="d-male">Male</label>
+                <input type="radio" id="d-female" name="gender" value="female"><label for="d-female">Female</label>
+            </div>
+
+            <div class="driver-form-group">
+                <div class="formgroup">
+                    <label for="d-licence">Driving Licence Number</label>
+                    <input type="text" id="d-licence" name="licence_number" required>
+                </div>
+                <div class="formgroup">
+                    <label for="d-plate">Plate Number</label>
+                    <input type="text" id="d-plate" name="plate_number" required>
+                </div>
+            </div>
+
+            <div class="driver-form-group">
+                <div class="formgroup">
+                    <label for="d-vehicle">Vehicle Model</label>
+                    <input type="text" id="d-vehicle" name="vehicle_model" placeholder="e.g. toyota corolla" required>
+                </div>
+                <div class="formgroup">
+                    <label for="d-routes">Routes You Drive</label>
+                    <input type="text" id="d-routes" name="routes" placeholder="e.g. mile 17 - town" required>
+                </div>
+            </div>
+
+            <div class="driver-form-group">
+                <div class="formgroup">
+                    <label for="d-pass">Password</label>
+                    <input type="password" id="d-pass" name="password" autocomplete="new-password" minlength="8" required>
+                </div>
+                <div class="formgroup">
+                    <label for="d-pass2">Confirm Password</label>
+                    <input type="password" id="d-pass2" name="password_confirm" autocomplete="new-password" minlength="8" required>
+                </div>
+            </div>
+
+            <button type="submit" class="driver-form-btn">REGISTER AS DRIVER</button>
+            <p class="driver-form-footer">Already have an account?<a href="loginform.html" class="driver-login-link">Login</a></p>
+            <p class="driver-form-footer"><a href="HomePage.html" class="driver-login-link">Back to Home</a></p>
+        </form>
+    </div>
+</body>
+</html>

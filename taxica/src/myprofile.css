@@ -1,0 +1,9 @@
+/* Moved out of myprofile.html (was an inline <style> block) in Phase 2. */
+
+ul.profile-link-container :is(.fa){
+            color: #ffD854;
+            margin-right: .2rem;
+        }
+        ul.profile-link-container :is(a):hover{
+            color: #ffD854;
+        }

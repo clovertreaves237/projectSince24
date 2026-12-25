@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Expert Drivers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #4CAF50;
+            margin: 15px auto 0;
+        }
+        
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .driver-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .driver-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .driver-image {
+            height: 250px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 1.2rem;
+        }
+        
+        .driver-info {
+            padding: 25px 20px;
+        }
+        
+        .driver-name {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .driver-title {
+            color: #4CAF50;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Our Expert Drivers</h1>
+        
+        <div class="drivers-grid">
+            <!-- Driver 1 -->
+            <div class="driver-card">
+                <div class="driver-image">Egebe Louis</div>
+                <div class="driver-info">
+                    <h3 class="driver-name">Egebe Louis</h3>
+                    <p class="driver-title">Expert Driver</p>
+                </div>
+            </div>
+            
+            <!-- Driver 2 -->
+            <div class="driver-card">
+                <div class="driver-image">Cho Clovette</div>
+                <div class="driver-info">
+                    <h3 class="driver-name">Cho Clovette</h3>
+                    <p class="driver-title">Expert Driver</p>
+                </div>
+            </div>
+            
+            <!-- Driver 3 -->
+            <div class="driver-card">
+                <div class="driver-image">Brilliant Ashu</div>
+                <div class="driver-info">
+                    <h3 class="driver-name">Brilliant Ashu</h3>
+                    <p class="driver-title">Expert Driver</p>
+                </div>
+            </div>
+            
+            <!-- Driver 4 -->
+            <div class="driver-card">
+                <div class="driver-image">Billy Jones</div>
+                <div class="driver-info">
+                    <h3 class="driver-name">Billy Jones</h3>
+                    <p class="driver-title">Expert Driver</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

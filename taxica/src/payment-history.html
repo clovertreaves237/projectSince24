@@ -1,0 +1,51 @@
+---
+title: Payment History
+stylesBefore: [payment-history.css]
+styles: [pages.css]
+sampleData: true
+scripts: [js/account-bookings.js]
+---
+<section class="service-board">
+    <h1 class="service-h1">Payment History</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Payment History</span></p>
+</section>
+
+<section class="history-section2">
+{% include "partials/account-sidebar.njk" %}
+
+    <div class="my-history">
+        <div class="small-nav">
+            <h1>Payment History</h1>
+            <div class="space">
+                <label for="payment-filter" class="sr-only">Search payments</label>
+                <input type="search" id="payment-filter" placeholder="search" data-table-filter="#payment-table">
+            </div>
+        </div>
+        <p class="sample-data-note" style="margin: 1rem 0;"><strong>Sample data:</strong> the numbered rows are examples. Bookings you make on this device appear first, with payment <strong>pending</strong>.</p>
+        <hr>
+        <div class="table">
+            <table id="payment-table" data-local-bookings="payments">
+                <caption class="sr-only">Your payments</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Booking ID</th>
+                        <th scope="col">Booking Date</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%- for p in sampleBookings.payments %}
+                    <tr>
+                        <th scope="row">#{{ p.id }}</th>
+                        <td>{{ p.date }}</td>
+                        <td>{{ p.price }}</td>
+                        <td><span class="status-badge status-{{ p.status }}">{{ p.status | capitalize }}</span></td>
+                    </tr>
+                    {%- endfor %}
+                </tbody>
+            </table>
+            <p class="table-empty" hidden>No payments match your search.</p>
+        </div>
+    </div>
+</section>

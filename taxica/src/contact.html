@@ -1,0 +1,41 @@
+---
+title: Contact Us
+styles: [pages.css]
+---
+<section class="service-board">
+        <h1 class="service-h1">Contact Us</h1>
+        <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <span class="service-board-para-span">Contact</span></p>
+    </section>
+
+    {#- Contact details come from src/_data/site.js. -#}
+    <section class="page-section">
+        <div class="page-section-head">
+            <h2 class="services-heads" style="margin-top: 0;">Contact</h2>
+            <h2 class="services-intro-h2">Get In Touch</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Taxica</h3>
+                <ul>
+                    <li><a href="{{ site.phoneHref }}"><i class="fa fa-phone" aria-hidden="true"></i>{{ site.phoneDisplay }}</a></li>
+                    <li><i class="fa fa-map-marker" aria-hidden="true"></i>{{ site.address }}</li>
+                    <li><a href="{{ site.emailHref }}"><i class="fa fa-envelope-o" aria-hidden="true"></i>{{ site.emailDisplay }}</a></li>
+                    <li><a href="bookaride.html"><i class="fa fa-car"></i>Book A Ride</a></li>
+                </ul>
+            </div>
+            <form class="contact-form" data-validate novalidate data-success-message="Your message is valid, but messages are not sent anywhere yet. Please call us instead.">
+                <h3>Send Us A Message</h3>
+                <label for="c-name">Your Name</label>
+                <input type="text" id="c-name" name="name" autocomplete="name" required>
+                <label for="c-email">Your E-mail</label>
+                <input type="email" id="c-email" name="email" autocomplete="email" required>
+                <label for="c-phone">Phone (optional)</label>
+                <input type="tel" id="c-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XXX XXX" data-phone>
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" rows="5" required minlength="10"></textarea>
+                <button type="submit" class="book-button">Send Message</button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+                <p class="sample-data-note" style="margin: 1rem 0 0;"><strong>Not live yet:</strong> messages are not sent anywhere until a backend is connected. Please call us instead.</p>
+            </form>
+        </div>
+    </section>

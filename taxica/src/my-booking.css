@@ -1,0 +1,195 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'inter',sans-serif;
+}
+/* ----------My Booking Image Styling------- */
+
+section.booking-section1{
+    background: url(img/placeholders/banner-01-placeholder.svg);
+    background-size: cover;
+    background-position: center;
+    backface-visibility: 1000px;
+    position: relative;
+    border: none;
+    height: 400px;
+    width: 1516px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+    background-color: rgba(0, 0, 0, 0.596);
+    z-index: 1;
+}
+.background-image {
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    padding-top:150px;
+    text-align: center;
+    color: #fff;
+    font-family: 'inter' , sans-serif;
+    font-size: 30px;
+    line-height: 15px;
+    width: 100%;
+}
+span{
+    color: #FFB300;
+}
+.background-image a{
+color: #fff;
+text-decoration: none;
+transition: .6s;
+}
+.background-image a:hover{
+color: #FFB300;
+}
+
+/* -------Table  Styling ------- */
+
+.booking-section2{
+    display: flex;
+    margin-top: 5rem;
+    margin-right: 7rem;
+    margin-left: 140px;
+    gap: 20px;
+    
+}
+
+.profile {
+    border: none;
+    box-shadow: 0 0 40px 10px rgba(169, 169, 169, 0.308);
+    border-radius: 20px;
+    background-color: #ffffff;
+    width: 35rem;
+    padding: 20px;
+    height: 600px;
+    margin-top: 1rem;
+}
+.profile .profile-image img{
+    border-radius: 50%;
+}
+.profile .profile-image {
+    text-align: center;
+    line-height: 10px;
+}
+h2.profile-image-h2{
+    margin: 1rem;
+}
+ul.booking-ul{
+    margin: 1rem;
+}
+ul.booking-ul li{
+    margin-top: 1rem;
+}
+ul.booking-ul li a{
+    color: #000;
+    transition: all .3s ease-in-out;
+    font-size: 1.2rem;
+}
+ul.booking-ul li a:hover{
+    margin-left: .3rem;
+    color: #FFB300;
+}
+ul.booking-ul li a i.fa{
+    margin-right: .2rem;
+    color: #FFB300;
+}
+
+/* ----The Other Box---- */
+
+table td{
+    font-size: 17px;
+    padding-left: 70px;
+    margin: 15px;
+    padding-bottom: 30px;
+    border: 2px solid rgba(128, 128, 128, 0.562);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+
+    
+    
+}
+.my-bookings{
+    margin: 20px;
+    border: none;
+    border-radius: 20px;
+    padding: .5rem;
+    padding-top: 1.4rem;
+    width: 900px;
+    height:595px ;
+    box-shadow: 0 0 25px 3px rgba(169, 169, 169, 0.418);
+}
+.small-nav{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.small-nav button{
+    height: 35px;
+    border-radius: 20px;
+    border:none;
+    background-color: #FFB300;
+    text-align: center;
+    width: 140px;
+    justify-content: center;
+    margin-left: 15px;
+    cursor: pointer;
+    transition: .5s;  
+}
+.small-nav button:hover{
+    background-color: #000;
+    color: #fff;
+
+}
+.small-nav input{
+    height: 30px;
+    align-self: center;
+    border-radius: 10px;
+    font-size: 17px;
+    outline: none;
+}
+.small-nav input:focus-visible{
+    border: 2px solid #FFB300;
+}
+.space{
+    align-self: center;
+    
+}
+.table img{
+    height: 60px;
+    width: 80px;
+}
+.car-info{
+    display: flex;
+    line-height: 1px;
+    padding-top: 15px;
+}
+.car-info .image-content{
+    line-height: 18px;
+    margin-top: -17px;
+    font-size: 20px;
+}
+.eye{
+   border:1px solid black ; 
+   height: 25px;
+   width: 30px;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: .4s;
+}
+.eye:hover{
+    background-color: gray;
+    color: #fff;
+}
+.eye i{
+    text-align: center;
+    justify-content: center;
+    display: flex;
+    padding-top: 4px;
+}
+
+
+
+

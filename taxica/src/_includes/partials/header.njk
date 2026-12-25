@@ -1,0 +1,84 @@
+{#- The one site header. Edit the menu here and every page updates on the next build. -#}
+{%- macro link(href, label, cls) -%}
+<a href="{{ href }}" class="{{ cls }}"{% if page.url == '/' + href %} aria-current="page"{% endif %}>{{ label | safe }}</a>
+{%- endmacro -%}
+    <header class="page-header">
+        <nav class="navbar" aria-label="Main menu">
+            <div class="nav-inner">
+                <div class="logo-container">
+                    <a href="HomePage.html" aria-label="{{ site.name }} home"><div class="logo"></div></a>
+                    <a href="HomePage.html"><span class="logo-text"><span>T</span>ax<span>i</span>ca</span></a>
+                </div>
+                <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-menu">
+                    <i class="fa fa-bars" aria-hidden="true"></i><span class="sr-only">Menu</span>
+                </button>
+                <ul class="nav-list" id="main-menu">
+                    <li class="nav-item">{{ link("HomePage.html", "Home", "nav-link") }}</li>
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">Taxi <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                            <li>{{ link("Taxi.html", "Taxi", "dropdown-link") }}</li>
+                            <li>{{ link("taxisingle.html", "Taxi Single", "dropdown-link") }}</li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">Services <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                            <li>{{ link("service.html", "Services", "dropdown-link") }}</li>
+                            <li>{{ link("single_services.html", "Single Services", "dropdown-link") }}</li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-dropdown">
+                        <button type="button" class="nav-link dropdown-toggle" aria-expanded="false">Pages <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu">
+                            <li class="secondary-nav-item has-dropdown">
+                                <button type="button" class="nav-link secondar-nav-link dropdown-toggle" aria-expanded="false">My Account <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                <ul class="secondaey-dropdown-menu">
+                                    <li>{{ link("myprofile.html", "My Profile", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("my-booking.html", "My Booking", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("cancel-booking.html", "Cancel Booking", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("payment-history.html", "Payment History", "secondary-dropdown-link") }}</li>
+                                </ul>
+                            </li>
+                            <li class="secondary-nav-item has-dropdown">
+                                <button type="button" class="nav-link secondar-nav-link dropdown-toggle" aria-expanded="false">Driver <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                <ul class="secondaey-dropdown-menu">
+                                    <li>{{ link("drivers.html", "Driver", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("driver-single.html", "Single Driver", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("driver-portal.html", "Driver Portal", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("Drivers_Registration_form.html", "Become A Driver", "secondary-dropdown-link") }}</li>
+                                </ul>
+                            </li>
+                            <li class="secondary-nav-item has-dropdown">
+                                <button type="button" class="nav-link secondar-nav-link dropdown-toggle" aria-expanded="false">Authentication <i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                                <ul class="secondaey-dropdown-menu">
+                                    <li>{{ link("loginform.html", "Login", "secondary-dropdown-link") }}</li>
+                                    <li>{{ link("customerForm.html", "Register", "secondary-dropdown-link") }}</li>
+                                </ul>
+                            </li>
+                            <li>{{ link("bookaride.html", "Book A Ride", "dropdown-link") }}</li>
+                            <li>{{ link("taxirating.html", "Our Taxi Rate", "dropdown-link") }}</li>
+                            <li>{{ link("outeam.html", "Our Team", "dropdown-link") }}</li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">{{ link("SingleBlog.html", "Blog", "nav-link") }}</li>
+                    <li class="nav-item">{{ link("contact.html", "Contact", "nav-link") }}</li>
+                    <li class="nav-item nav-item-search">
+                        <div class="search-container">
+                            <span class="nav-link search-icon" aria-hidden="true"><i class="icon fa fa-search"></i></span>
+                            <input type="search" class="search-input" placeholder="Search..." aria-label="Search the site (not connected yet)">
+                        </div>
+                    </li>
+                    {%- if navAvatar %}
+                    <li class="nav-item">
+                        <a href="myprofile.html" class="profile-user" aria-label="My profile"><img src="img/gclo.jpg" alt="" class="user-acc"></a>
+                    </li>
+                    {%- else %}
+                    <li class="nav-item">
+                        <a href="bookaride.html" class="nav-link book-taxi"><i class="icon fa fa-car" aria-hidden="true"></i> Book a Taxi</a>
+                    </li>
+                    {%- endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>

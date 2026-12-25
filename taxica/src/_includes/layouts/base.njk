@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site.name }} — {{ title }}</title>
+    <meta name="description" content="{{ description or (site.name + ' online cab booking: ' + title) }}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    {%- for s in stylesBefore %}
+    <link rel="stylesheet" href="{{ s }}">
+    {%- endfor %}
+    <link rel="stylesheet" href="style.css">
+    {%- for s in styles %}
+    <link rel="stylesheet" href="{{ s }}">
+    {%- endfor %}
+{%- if map %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="booking.css">
+{%- endif %}
+    <link rel="stylesheet" href="forms.css">
+    <!-- layout.css: mobile-first layout rules, loaded last on purpose -->
+    <link rel="stylesheet" href="layout.css">
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+    <a class="skip-link" href="#main">Skip to content</a>
+{%- if chrome !== false %}
+{% include "partials/header.njk" %}
+{%- endif %}
+    <main id="main">
+{{ content | safe }}
+    </main>
+{%- if chrome !== false %}
+{% include "partials/footer.njk" %}
+{%- endif %}
+    <script src="js/nav.js" defer></script>
+    <script src="js/forms.js" defer></script>
+{%- if map %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+{%- endif %}
+{%- if sampleData or map %}
+    <script src="js/sample-data.js" defer></script>
+    <script src="js/taxica.js" defer></script>
+{%- endif %}
+{%- for s in scripts %}
+    <script src="{{ s }}" defer></script>
+{%- endfor %}
+</body>
+</html>

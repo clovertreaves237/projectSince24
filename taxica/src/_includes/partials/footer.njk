@@ -1,0 +1,84 @@
+{#- The one site footer. Contact details come from src/_data/site.js. -#}
+    <footer class="footer-main">
+        <div class="taxicolor"></div>
+        <div class="footer-columns">
+            <div class="footer-column-1">
+                <div class="footer-logo-container">
+                    <div class="footer-logo">
+                        <img src="img/placeholders/car-placeholder.svg" alt="" class="footer-log-img">
+                    </div>
+                    <h2 class="logo-text"><span>T</span>ax<span>i</span>ca</h2>
+                </div>
+                <div class="footer-column-1-contents">
+                    <p class="column-1-content-p">Taxica transport service has come to ease movement.<br>Say no to time wastage forever. Feel free to check our insights.</p>
+                    <ul class="column-1-content-ul">
+                        <li><a href="{{ site.phoneHref }}"><i class="fa fa-phone" aria-hidden="true"></i>{{ site.phoneDisplay }}</a></li>
+                        <li><a><i class="fa fa-map-marker" aria-hidden="true"></i>{{ site.address }}</a></li>
+                        <li><a href="{{ site.emailHref }}"><i class="fa fa-envelope-o" aria-hidden="true"></i>{{ site.emailDisplay }}</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-column-2">
+                <h2 class="column-2-h2">Quick Links</h2>
+                <ul class="column-2-content-ul">
+                    <li><a href="Taxi.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Our Taxis</a></li>
+                    <li><a href="taxirating.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Our Taxi Rate</a></li>
+                    <li><a href="outeam.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Our Team</a></li>
+                    <li><a href="drivers.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Our Driver</a></li>
+                    <li><a href="Drivers_Registration_form.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Become A Driver</a></li>
+                    <li><a href="driver-portal.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Driver Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-column-2 column-22">
+                <h2 class="column-2-h2">Support center</h2>
+                <ul class="column-2-content-ul">
+                    <li><a href="bookaride.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Book A Ride</a></li>
+                    <li><a href="contact.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Contact Us</a></li>
+                    <li><a href="single_services.html"><i class="fa fa-arrow-right" aria-hidden="true"></i> Our Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-column-4">
+                <h2 class="column-2-h2">Newsletter</h2>
+                <form class="newsletter-form" data-validate data-success-message="Thanks! The newsletter is not connected yet, so your e-mail was not saved." novalidate>
+                    <label for="newsletter-email" class="column-1-content-p">Help us improve our services by leaving a comment and rating.</label>
+                    <input type="email" id="newsletter-email" name="email" placeholder="-------Your Email-------" autocomplete="email" required data-label="Your e-mail">
+                    <button type="submit" class="subscribe-btn">SUBSCRIBE NOW</button>
+                    <p class="form-status" role="status" aria-live="polite"></p>
+                </form>
+                <div class="footer-raitings">
+                    <h2 class="reting-text">Ratings/Feedback</h2>
+                    <div class="raiting-stars" role="img" aria-label="Rated 3 out of 5">
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star checked" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                        <i class="fa fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="raiting-comments">
+                        <div class="first-comment">
+                            <div class="client-one"><img src="pixicar/p19.jpg" alt="" class="client-one-img"></div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Kelly Moroni</h4>
+                                <p class="client-says">I will love another ride next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one"><img src="pixicar/p21.jpg" alt="" class="client-one-img"></div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Frankline Kurts</h4>
+                                <p class="client-says">You are my one I'll come next time</p>
+                            </div>
+                        </div>
+                        <div class="first-comment">
+                            <div class="client-one"><img src="pixicar/p22.jpg" alt="" class="client-one-img"></div>
+                            <div class="client-thoughts">
+                                <h4 class="ckient-name">Micky Perez</h4>
+                                <p class="client-says">Now i go to work really sharp thanks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="taxicolo">Taxica&copy; copyright {{ site.year }} all rights reserved.</div>
+    </footer>

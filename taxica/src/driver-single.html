@@ -1,0 +1,45 @@
+---
+pagination:
+  data: drivers
+  size: 1
+  alias: d
+permalink: "{{ 'driver-single.html' if pagination.pageNumber == 0 else 'driver-' + d.id + '.html' }}"
+eleventyComputed:
+  title: "{{ d.name }} — Driver Profile"
+styles: [pages.css]
+map: true
+scripts: [js/driver-profile.js]
+---
+{#- One page per driver. The first keeps the old address driver-single.html; the others are driver-<id>.html. -#}
+<section class="service-board">
+    <h1 class="service-h1">Single Driver</h1>
+    <p class="service-board-para"><a href="HomePage.html" style="color: inherit;">Home</a> &gt;&gt; <a href="drivers.html" style="color: inherit;">Driver</a> &gt;&gt; <span class="service-board-para-span">{{ d.name }}</span></p>
+</section>
+
+<section class="page-section">
+    <div class="driver-profile" data-driver="{{ d.id }}">
+        <div class="driver-profile-img">
+            <img src="{{ d.photo }}" alt="{{ d.name }}">
+        </div>
+        <div class="driver-profile-info">
+            <h5>{{ d.title }}</h5>
+            <h2>{{ d.name }}</h2>
+            <p class="profile-state" data-profile-state>Profile: checking…</p>
+            <ul class="driver-facts">
+                {%- if d.experience %}<li><i class="fa fa-clock-o" aria-hidden="true"></i> Experience: {{ d.experience }}</li>{% endif %}
+                <li><i class="fa fa-car" aria-hidden="true"></i> Vehicle: <span data-vehicle>awaiting the driver's details</span></li>
+                <li><i class="fa fa-road" aria-hidden="true"></i> Areas / routes: <span data-areas>awaiting the driver's details</span></li>
+                <li><i class="fa fa-calendar" aria-hidden="true"></i> Works: <span data-hours>awaiting the driver's details</span></li>
+                <li><i class="fa fa-circle" aria-hidden="true"></i> Right now: <span class="avail-badge" data-avail>unknown</span> <span class="demo-tag" data-demo hidden>demo</span></li>
+            </ul>
+            <h3 style="margin-top: 1.5rem;">Biography</h3>
+            <p class="placeholder-text">[PLACEHOLDER: biography to be provided by the driver.]</p>
+            <a href="bookaride.html" class="about-first-section-btn">Book A Ride</a>
+        </div>
+    </div>
+    <div class="booking-map-wrap" style="margin-top: 2rem;">
+        <div id="driver-map" class="booking-map" role="region" aria-label="Map of {{ d.name }}'s position"></div>
+        <p class="map-hint" data-map-hint>Position appears when the driver is online.</p>
+    </div>
+    <p class="center-link"><a href="drivers.html" class="ghost-btn"><i class="fa fa-arrow-left" aria-hidden="true"></i> All Drivers</a> <a href="driver-portal.html?driver={{ d.id }}" class="ghost-btn">I'm {{ d.name }}: open my portal</a></p>
+</section>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+  <!-- PLACEHOLDER IMAGE. Replace with the real file: 01.jpg -->
+  <rect width="1200" height="500" fill="#e9e9e9"/>
+  <rect x="4" y="4" width="1192" height="492" fill="none" stroke="#ffD854" stroke-width="6" stroke-dasharray="14 8"/>
+  <text x="50%" y="44%" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="56" font-weight="700" fill="#333">PLACEHOLDER</text>
+  <text x="50%" y="58%" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="34" fill="#555">Banner background</text>
+  <text x="50%" y="70%" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="34" fill="#777">01.jpg</text>
+</svg>

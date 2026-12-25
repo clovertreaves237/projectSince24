@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Taxicar Rates</title>
+  <style>
+:root {
+  --yellow: #ffbb00;
+  --black: #222222;
+  --dark: #111;
+  --light-gray: #f9f9f9;
+  --white: #fff;
+  --transition: 0.3s ease;
+}
+
+
+
+/* TAXI RATE */
+.taxi-rate {
+ margin-top: 6rem;
+  background: var(--white);
+  text-align: center;
+}
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  width: 80px;
+  height: 3px;
+  background: var(--yellow);
+  display: block;
+  margin: 0.5rem auto 0;
+}
+
+.packages {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+.package-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: center;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+}
+.package-card img {
+  width: 100%;
+  height: 100%;
+}
+.package-card h3 {
+  margin: 1rem 0 0.5rem;
+  color: var(--black);
+}
+.payment {
+  color: #ffbb00;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.featuresull {
+  list-style: none;
+  text-align: left;
+  padding: 0 1.5rem;
+  flex-grow: 1;
+}
+.featuresull li {
+  margin: 0.5rem 0;
+}
+.btn-t {
+  display: inline-block;
+  margin: 1rem auto 0;
+  padding: 0.6rem 1.5rem;
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-t:hover {
+  opacity: 0.9;
+  background-color: #111;
+  color: #fff;
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="page-header">
+        
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <div class="logo-container">
+                    <a href="HomePage.html"><div class="logo">
+                        
+                    </div></a>
+                    <a href="HomePage.html"><span class="logo-text"><span>T</span>ax<span>I</span>car</span></a>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="HomePage.html" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+                <a href="eugenindex.html" class="nav-link">About</i></a>
+             
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Taxi <i class="fa fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="Taxi.html" class="dropdown-link">Taxi</a></li>
+                    <li><a href="taxisingle.html" class="dropdown-link" style="border-bottom: none;">Taxi Single</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Services <i class="fa fa-chevron-down"></i></a>
+                <ul class="dropdown-menu" style="height: 210px;">
+                    <li><a href="service.html" class="dropdown-link">Services</a></li>
+                    <li><a href="single_services.html" class="dropdown-link" style="border-bottom: none;">Single Services</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Pages <i class="fa fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="dropdown-link">About Us</a></li>
+                    <li class=" secondary-nav-item">
+                        <a href="#" class="nav-link secondar-nav-link ">My Account <i class="fa fa-chevron-right"></i></a>
+                        <ul class="secondaey-dropdown-menu">
+                            <li><a href="dashboard.html" class="secondary-dropdown-link">Dashboard</a></li>
+                            <li><a href="myprofile.html" class="secondary-dropdown-link">My Profile</a></li>
+                            <li><a href="my-booking.html" class="secondary-dropdown-link">My Booking</a></li>
+                            <li><a href="cancel-booking.html" class="secondary-dropdown-link">Cancel Booking</a></li>
+                            <li><a href="payment-history.html" class="secondary-dropdown-link" style="border-bottom: none;">Payment History</a></li>
+                        </ul>
+                    </li>
+                    <li class=" secondary-nav-item">
+                        <a href="#" class="nav-link secondar-nav-link se-nav-link-right">Driver <i class="fa fa-chevron-right"></i></a>
+                        <ul class="secondaey-dropdown-menu">
+                            <li><a href="Driver 2.html" class="secondary-dropdown-link">Driver</a></li>
+                            <li><a href="Driver Single 2.html" class="secondary-dropdown-link" style="border-bottom: none;">Single Driver</a></li>
+                        </ul>
+                        </li>
+                    </li>
+                    <li class=" secondary-nav-item">
+                        <a href="#" class="nav-link secondar-nav-link ">Authentication <i class="fa fa-chevron-right" style="position: relative; right: -2rem;"></i></a>
+                        <ul class="secondaey-dropdown-menu">
+                            <li><a href="loginform.html" class="secondary-dropdown-link">Login</a></li>
+                            <li><a href="customerForm.html" class="secondary-dropdown-link" style="border-bottom: none;">Register</a></li>
+                        </ul>
+                        </li>
+                    </li>
+                    <li><a href="bookaride.html" class="dropdown-link">Book A Ride</a></li>
+                    <li><a href="taxirating.html" class="dropdown-link">Our Taxi Rate</a></li>
+                    <li><a href="TESTIMONIALS1.html" class="dropdown-link">Testimonials</a></li>
+                    <li><a href="outeam.html" class="dropdown-link">Our Team</a></li>
+                    <li><a href="FAQS.html" class="dropdown-link" style="border-bottom: none;">Faq's</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Blog <i class="fa fa-chevron-down"></i></a>
+                <ul class="dropdown-menu" style="height: 210px;">
+                    <li><a href="OurBlog.html" class="dropdown-link">Blog</a></li>
+                    <li><a href="SingleBlog.html" class="dropdown-link" style="border-bottom: none;">Blog Single</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="CONTACT- US.html" class="nav-link">Contact</a>
+            </li>
+            <li class="nav-item">
+                <div class="search-container">
+                    <a href="#" class="nav-link search-icon">
+                        <i class="icon fa fa-search"></i>
+                    </a>
+                    <input type="text" class="search-input" placeholder="Search...">
+                </div>
+            </li>
+            <li class="nav-item">
+                <a href="bookaride.html" class="nav-link book-taxi">
+                    <i class="icon fa fa-car"></i>
+                   Book a Taxi
+                </a>
+            </li>
+        </ul>
+    </nav>
+    </header>
+  <section class="service-board">
+    <h1 class="service-h1">Our Taxi Rate</h1>
+    <p class="service-board-para">Home >> <span class="service-board-para-span">Our Taxi Rate</span></p>
+</section>
+  <!-- TAXI RATE SECTION -->
+  <section class="taxi-rate">
+    <div class="container">
+      <h2 class="section-title">Our Taxi Rate For You</h2>
+      <div class="packages">
+        <!-- PACKAGE CARD -->
+        <div class="package-card">
+          <img src="img/vehicle4.jpg" alt="Basic Package">
+          <h3>Basic Package</h3>
+          <p class="payment">One Time Payment</p>
+          <ul class="featuresull">
+            <li><strong>Base Charge:</strong> $2.30</li>
+            <li><strong>Distance Allowance:</strong> 500 km</li>
+            <li><strong>Up To 5 km:</strong> $1.30/km</li>
+            <li><strong>Booking Fee:</strong> $0.09</li>
+            <li><strong>Extra Passengers:</strong> $0.45</li>
+          </ul>
+          <a href="#" class="btn-t">Choose Plan</a>
+        </div>
+        <!-- /PACKAGE CARD -->
+
+        <div class="package-card">
+          <img src="img/vehicle2.jpg" alt="Standard Package">
+          <h3>Standard Package</h3>
+          <p class="payment">One Time Payment</p>
+          <ul class="featuresull">
+            <li><strong>Base Charge:</strong> $2.30</li>
+            <li><strong>Distance Allowance:</strong> 500 km</li>
+            <li><strong>Up To 5 km:</strong> $1.30/km</li>
+            <li><strong>Booking Fee:</strong> $0.09</li>
+            <li><strong>Extra Passengers:</strong> $0.45</li>
+          </ul>
+          <a href="#" class="btn-t">Choose Plan</a>
+        </div>
+
+        <div class="package-card">
+          <img src="img/vehicle5.jpg" alt="Premium Package">
+          <h3>Premium Package</h3>
+          <p class="payment">One Time Payment</p>
+          <ul class="featuresull">
+            <li><strong>Base Charge:</strong> $2.30</li>
+            <li><strong>Distance Allowance:</strong> 500 km</li>
+            <li><strong>Up To 5 km:</strong> $1.30/km</li>
+            <li><strong>Booking Fee:</strong> $0.09</li>
+            <li><strong>Extra Passengers:</strong> $0.45</li>
+          </ul>
+          <a href="#" class="btn-t">Choose Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-main">
+    <div class="taxicolor"></div>
+    <div class="footer-columns">
+        <div class="footer-column-1">
+            <div class="footer-logo-container">
+                <div class="footer-logo">
+                    <img src="img/car.png" alt="" class="footer-log-img">
+                </div>
+                <h2 class="logo-text"><span>T</span>ax<span>I</span>car</h2>
+            </div>
+            <div class="footer-column-1-contents">
+                <p class="column-1-content-p">Taxicar transport service has come to ease movement.<br>Say no to time wastege forever. Feel free to check our insights.</p>
+                <ul class="column-1-content-ul">
+                    <li> <a href=""><i class="fa fa-phone"></i>+237 621 386 380</a></li>
+                    <li> <a href=""><i class="fa fa-map-marker"></i>Mile 17 Road Cameroon </a></li>
+                    <li><a href=""><i class="fa fa-envelope-o"></i>www.Taxicar.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-column-2">
+          <h2 class="column-2-h2">Quick Links</h2>
+          <ul class="column-2-content-ul">
+              <li><a href="eugenindex.html"><i class="fa fa-arrow-right"></i> About Us</a></li>
+              <li><a href=""><i class="fa fa-arrow-right"></i> Update News</a></li>
+              <li><a href="TESTIMONIALS1.html"><i class="fa fa-arrow-right"></i> Testimonials</a></li>               
+              <li><a href=""><i class="fa fa-arrow-right"></i> Privacy Policy</a></li>
+              <li><a href="Driver Single 2.html"><i class="fa fa-arrow-right"></i> Our Driver</a></li>
+          </ul>
+        </div>
+        <div class="footer-column-2 column-22">
+          <h2 class="column-2-h2" >Support center </h2>
+          <ul class="column-2-content-ul">
+              <li><a href="FAQS.html"><i class="fa fa-arrow-right"></i> FAQ'S</a></li>
+              <li><a href=""><i class="fa fa-arrow-right"></i> Booking Tips</a></li>
+              <li><a href="bookaride.html"><i class="fa fa-arrow-right"></i> Book A Ride</a></li>
+              <li><a href="customerForm.html"><i class="fa fa-arrow-right"></i> Contact Us</a></li>
+              <li><a href="single_services.html"><i class="fa fa-arrow-right"></i> Our Services</a></li>
+
+          </ul>
+        </div>
+        <div class="footer-column-4">
+            <h2 class="column-2-h2">Newsletter</h2>
+            <p class="column-1-content-p" >Help us improvert our services by leaving a comment and raiting.</p>
+            <input type="email" placeholder="-------Your Email-------"><br>
+            <button type="submit" class="subscribe-btn rate-btn">SUBSCRIBE NOW</button>
+            <div class="footer-raitings">
+              <h2 class="reting-text">Ratings/Feedback</h2>
+              <div class="raiting-stars">
+              <i class="fa fa-star checked"></i>
+              <i class="fa fa-star checked"></i>
+              <i class="fa fa-star checked"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              </div>
+              <div class="raiting-comments">
+                    <div class="first-comment rate-comment">
+                        <div class="client-one">
+                            <img src="pixicar/p19.jpg" alt="" class="client-one-img">
+                        </div>
+                        <div class="client-thoughts">
+                            <h4 class="ckient-name">Kelly Moroni</h4>
+                            <p class="client-says">I will love another ride next time</p>
+                        </div>
+                    </div>
+                    <div class="first-comment rate-comment">
+                        <div class="client-one">
+                            <img src="pixicar/p21.jpg" alt="" class="client-one-img">
+                        </div>
+                        <div class="client-thoughts">
+                            <h4 class="ckient-name">Frankline Kurts</h4>
+                            <p class="client-says">You are my one I'll come next time</p>
+                        </div>
+                    </div>
+                    <div class="first-comment rate-comment">
+                        <div class="client-one">
+                            <img src="pixicar/p22.jpg" alt="" class="client-one-img">
+                        </div>
+                        <div class="client-thoughts">
+                            <h4 class="ckient-name">Micky Perez</h4>
+                            <p class="client-says">Now i go to work really sharp thanks</p>
+                        </div>
+                    </div>
+                  
+              </div>
+            </div>
+        </div>
+    </div>
+    <div class="taxicolo">
+        TaxIcar&COPY;copyright2025 allright reserved.
+    </div>
+</footer>
+</body>
+</html>

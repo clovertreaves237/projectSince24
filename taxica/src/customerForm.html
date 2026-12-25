@@ -1,0 +1,79 @@
+---
+title: Customer Registration
+chrome: false
+---
+{#- Fields kept from the original form: names, date of birth, phone, e-mail, gender, occupation, payment option.
+    Added in Phase 2: password + confirm password (approved by the owner). Mobile Money option approved in Phase 3. -#}
+<div class="customer-register-container on-dark">
+    <form class="auth-form auth-form-wide" data-validate novalidate
+          data-success-message="Registration form is valid. Accounts are not connected to a backend yet, so nothing was saved.">
+        <h1 class="customer-form-h1">Customer Registration Form</h1>
+
+        <div class="auth-row">
+            <div class="auth-field">
+                <label for="c-first">First Name</label>
+                <input type="text" id="c-first" name="first_name" autocomplete="given-name" required>
+            </div>
+            <div class="auth-field">
+                <label for="c-last">Last Name</label>
+                <input type="text" id="c-last" name="last_name" autocomplete="family-name" required>
+            </div>
+        </div>
+
+        <div class="auth-row">
+            <div class="auth-field">
+                <label for="c-dob">Date of Birth</label>
+                <input type="date" id="c-dob" name="date_of_birth" autocomplete="bday" required data-not-future>
+            </div>
+            <div class="auth-field">
+                <label for="c-phone">Phone</label>
+                <input type="tel" id="c-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+237 6XX XXX XXX" required data-phone>
+            </div>
+        </div>
+
+        <div class="auth-field">
+            <label for="c-email">E-mail</label>
+            <input type="email" id="c-email" name="email" autocomplete="email" required>
+        </div>
+
+        <fieldset class="auth-radio-group" data-group="Gender">
+            <legend>Gender</legend>
+            <label><input type="radio" name="gender" value="male" required> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+        </fieldset>
+
+        <div class="auth-row">
+            <div class="auth-field">
+                <label for="c-occupation">Occupation <span class="optional">(optional)</span></label>
+                <input type="text" id="c-occupation" name="occupation" autocomplete="organization-title">
+            </div>
+            <div class="auth-field">
+                <label for="c-payment">Payment Option</label>
+                <select id="c-payment" name="payment_option" required>
+                    <option value="">Choose…</option>
+                    <option value="debit_card">Debit Card</option>
+                    <option value="credit_card">Credit Card</option>
+                    <option value="mobile_money">Mobile Money</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="auth-row">
+            <div class="auth-field">
+                <label for="c-pass">Password</label>
+                <input type="password" id="c-pass" name="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="auth-field">
+                <label for="c-pass2">Confirm Password</label>
+                <input type="password" id="c-pass2" name="password_confirm" autocomplete="new-password" required data-match="#c-pass" data-label="Password confirmation">
+            </div>
+        </div>
+
+        <button type="submit" class="auth-submit">REGISTER</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <div class="auth-links">
+            <p>Already have an account?<a href="loginform.html">Login</a></p>
+            <p><a href="Drivers_Registration_form.html">Register as a driver instead</a> · <a href="HomePage.html">Back to Home</a></p>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,50 @@
+h1{
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    background-size: white;
+}
+body{
+    background-image: url(taxi.jpg);
+    width: 50%;
+
+}
+body{
+    background-color: black;
+    background-size: cover;
+    color: black;
+}
+.profile{
+    font-size: 20px;
+    text-align: left;
+    margin: 0px;
+    width: 35px;
+
+}
+button{
+    background-color: yellow;
+     
+}
+h2{
+   margin: 0;
+   padding: 0;
+   width: 20px;
+   background-size: Arial;
+   font-family: sans-serif;
+}
+body{
+   background-color: black;
+   color: black;
+
+}
+.changepassword{
+    font-size: 25px;
+    margin-top: auto;
+    width: 15px;
+    text-align: left;
+
+}
+button{
+    background-color: yellow;
+}
+
