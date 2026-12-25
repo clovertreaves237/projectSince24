@@ -1,0 +1,20 @@
+---
+permalink: index.html
+layout: false
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site.name }}</title>
+    {#- The site's home page is HomePage.html; any host opens index.html first, so forward there. -#}
+    <meta http-equiv="refresh" content="0; url=HomePage.html">
+    <link rel="canonical" href="HomePage.html">
+    <script>location.replace('HomePage.html');</script>
+</head>
+<body>
+    <p>Opening <a href="HomePage.html">{{ site.name }}</a>…</p>
+</body>
+</html>

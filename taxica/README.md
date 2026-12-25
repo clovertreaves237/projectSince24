@@ -29,6 +29,11 @@ npm start        # preview with live reload at http://localhost:8080/HomePage.ht
 npm run build    # plain HTML in _site/ (open the files or upload the folder to any host)
 ```
 
+## Host it on Netlify
+1. In Netlify: **Add new site → Import an existing project → GitHub →** `projectSince24`.
+2. Set **Base directory** to `taxica`. The rest comes from [`netlify.toml`](netlify.toml): build `npm run build`, publish `_site`, Node 22, and only rebuild when `taxica/` changes.
+3. Deploy. The bare address opens the home page (`/` redirects to `HomePage.html`), and missing pages show a styled `404.html`.
+
 ## Folder guide
 | Path | What it is |
 |---|---|

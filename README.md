@@ -23,7 +23,7 @@ A mobile-first taxi booking site for the Mile 17 / Buea area of Cameroon:
 
 No backend yet: data is saved in the browser and driver availability runs in demo mode. [`taxica/docs/backend-requirements.md`](taxica/docs/backend-requirements.md) lists what the backend must do.
 
-To run it: `cd taxica && npm install && npm start`. Full details are in [`taxica/README.md`](taxica/README.md).
+To run it: `cd taxica && npm install && npm start`. To put it online, use Netlify with base directory `taxica` (settings in [`taxica/netlify.toml`](taxica/netlify.toml)). Full details are in [`taxica/README.md`](taxica/README.md).
 
 ---
 

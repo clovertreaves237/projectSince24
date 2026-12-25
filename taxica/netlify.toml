@@ -1,0 +1,17 @@
+# Netlify settings for Taxica. In Netlify, set "Base directory" to: taxica
+# (this file lives in that folder, so the paths below are relative to it).
+
+[build]
+  command = "npm run build"
+  publish = "_site"
+  # The repo holds other projects: only rebuild when files in taxica/ change.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The home page is HomePage.html (index.html also forwards there, as a fallback).
+[[redirects]]
+  from = "/"
+  to = "/HomePage.html"
+  status = 301
