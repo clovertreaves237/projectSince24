@@ -182,7 +182,8 @@ All access is wrapped in try/catch. If storage is blocked (some private modes), 
 - The displayed email (`weavonixtextile@gmail.com`) differs from the real inbox (`nestybrown80@gmail.com`) at the owner’s request; mailto links go to the real inbox. Make sure the displayed address exists, or visitors who copy it will lose mail.
 - Photos are not optimised: several are ~300–400 KB. Convert to WebP or resize before launch.
 - `IMAGE_LIBRARY` in `dashboard.js` is a hand-kept list (a static site cannot list folders). Update it when photos are added.
-- `404.html` uses relative links; it works for top-level missing URLs, but not deep paths like `/a/b/c`.
+- `404.html` has `<base href="/">` so it is styled at any wrong address on a host (e.g. `/a/b/c`). Opened from disk it looks unstyled, which is expected; it is only used by hosts.
+- **Hosting:** Netlify, configured by `netlify.toml` (base directory `weavonix-textile`, no build, security headers). See `docs/DEPLOY-NETLIFY.md`. Keep `Referrer-Policy` at least `strict-origin-when-cross-origin`: OpenStreetMap tiles are refused without a Referer.
 - Product images uploaded in the dashboard are stored as data URLs in the draft until exported.
 
 ---

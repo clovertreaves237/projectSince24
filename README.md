@@ -39,7 +39,7 @@ An online store for Weavonix Textile (Molyko, Buea, South West Region, Cameroon)
 
 Not done yet: real accounts (Login/Register are design only), online payment, real prices (the shop shows sample prices) and a few texts and photos.
 
-To run it: open `weavonix-textile/index.html` in a browser, or upload the folder to any static host. Full details are in [`weavonix-textile/README.md`](weavonix-textile/README.md), with an [owner’s guide](weavonix-textile/docs/OWNER-GUIDE.md) and a [developer guide](weavonix-textile/docs/DEVELOPER.md).
+To run it: open `weavonix-textile/index.html` in a browser. To put it online, use Netlify with base directory `weavonix-textile` (no build command); steps are in [`weavonix-textile/docs/DEPLOY-NETLIFY.md`](weavonix-textile/docs/DEPLOY-NETLIFY.md). Full details are in [`weavonix-textile/README.md`](weavonix-textile/README.md), with an [owner’s guide](weavonix-textile/docs/OWNER-GUIDE.md) and a [developer guide](weavonix-textile/docs/DEVELOPER.md).
 
 ---
 

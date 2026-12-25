@@ -1,0 +1,37 @@
+# =========================================================
+# Netlify settings for the Weavonix Textile site
+#
+# In the Netlify dashboard set "Base directory" to:  weavonix-textile
+# (this file lives there, and every path below is relative to it).
+# The site is plain HTML/CSS/JS, so there is no build command.
+# =========================================================
+
+[build]
+  publish = "."
+  command = ""
+  # The repository holds several projects. With "weavonix-textile" as the
+  # base directory, Netlify by default skips a deploy when nothing inside
+  # this folder changed (e.g. a push that only touches taxica/).
+
+# Basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    # Must send at least the origin: OpenStreetMap map tiles require a Referer
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Checkout's "Use my location" needs geolocation on this site only
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=()"
+
+# Keep the Store Dashboard out of search engines
+[[headers]]
+  for = "/dashboard.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Photos rarely change: let browsers cache them for a week
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

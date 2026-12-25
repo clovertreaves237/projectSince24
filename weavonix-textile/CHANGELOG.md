@@ -2,6 +2,11 @@
 
 The original 2024 site (HTML + CSS only) is kept as a backup on the owner’s computer (not in this repository).
 
+## 2026-12-25: Netlify hosting
+- Added `netlify.toml` (base directory `weavonix-textile`, no build, security headers, `noindex` on the dashboard, image caching).
+- Added `docs/DEPLOY-NETLIFY.md` with step-by-step instructions (connect GitHub, or drag and drop).
+- `404.html` now uses `<base href="/">` so it stays styled at any wrong address.
+
 ## 2026-12-25: Delivery fees with map
 - New `js/delivery.js`: shop location (Molyko, Buea), 39 named places (Buea neighbourhoods, Fako, main towns), editable fee zones (500 to 8 000 FCFA, estimates of typical Cameroon prices).
 - Checkout: pickup point (defaults to the shop) and drop-off point, typed or tapped on a map centred on Molyko, Buea (Leaflet + OpenStreetMap); draggable pins; “use my location”; live fee estimate; delivery and total in the summary and in the WhatsApp message (with a Google Maps link to the drop-off). The “City” field was replaced by the drop-off point.

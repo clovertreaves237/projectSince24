@@ -4,7 +4,7 @@ Online store for Weavonix Textile (household and institutional textiles: towels,
 Built with **plain HTML, CSS and JavaScript**, with no frameworks, no build step and no server.
 
 - **Open it:** double-click `index.html`. Everything works straight from the folder (`file://`), offline included (fonts fall back to system fonts without internet).
-- **Publish it:** upload the whole folder to any static host (Netlify, GitHub Pages, cPanel, etc.). No configuration is needed. `404.html` is used automatically by most hosts.
+- **Publish it:** host it on Netlify. Step-by-step instructions are in [`docs/DEPLOY-NETLIFY.md`](docs/DEPLOY-NETLIFY.md), and the settings are in `netlify.toml`. Any other static host works too (upload the folder).
 - **Orders** are sent to the shop’s WhatsApp (+237 621 386 380) with the full order written out. There is no online payment.
 
 ## Documentation
@@ -13,6 +13,7 @@ Built with **plain HTML, CSS and JavaScript**, with no frameworks, no build step
 |---|---|
 | [`docs/OWNER-GUIDE.md`](docs/OWNER-GUIDE.md) | The shop owner: prices, adding products with the dashboard, photos, contact details. No coding needed. |
 | [`docs/DEVELOPER.md`](docs/DEVELOPER.md) | Developers: how the site is built, what works, what does not, known limitations and how to extend it. |
+| [`docs/DEPLOY-NETLIFY.md`](docs/DEPLOY-NETLIFY.md) | Putting the site online with Netlify, step by step. |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed, and when. |
 
 ## Folder layout
