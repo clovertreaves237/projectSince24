@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDIFY — All Products</title>
+    <meta name="description" content="Browse accessible products from independent sellers on AIDIFY.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3797a4;
+            --primary-700: #2f8692;
+            --accent: #ffc107;
+            --success: #44bba4;
+            --danger: #ff5a5f;
+            --bg-soft: #fff9f0;
+            --text: #0f0f0f;
+            --muted: #6b7280;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+            --shadow: 0 10px 30px rgba(0,0,0,.06);
+            
+            /* Font sizes for accessibility */
+            --font-sm: 0.875rem;
+            --font-base: 1rem;
+            --font-lg: 1.125rem;
+            --font-xl: 1.25rem;
+            --font-2xl: 1.5rem;
+            
+            /* Spacing */
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-3: 0.75rem;
+            --spacing-4: 1rem;
+            --spacing-5: 1.25rem;
+            --spacing-6: 1.5rem;
+
+            /* Layout */
+            --grid-columns: 4;
+            --grid-gap: 1rem;
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background-color: var(--surface);
+            line-height: 1.5;
+            transition: all 0.3s ease;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus,
+        input:focus,
+        select:focus,
+        .nav-link:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Navigation bar styles */
+        .nav-container {
+            background-color: var(--surface);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-4);
+        }
+
+        .nav-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-4) 0;
+        }
+
+        /* Logo area - now more flexible */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            min-width: 200px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text);
+            gap: var(--spacing-3);
+        }
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-weight: bold;
+            font-size: var(--font-xl);
+            white-space: nowrap;
+        }
+
+        /* Main navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-6);
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: var(--spacing-2) 0;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after,
+        .nav-link:focus:after {
+            width: 100%;
+        }
+
+        /* Search bar */
+        .nav-search {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 var(--spacing-6);
+            position: relative;
+        }
+
+        .search-form {
+            display: flex;
+            width: 100%;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: var(--spacing-3) var(--spacing-4);
+            border: 1px solid var(--border);
+            border-radius: 4px 0 0 4px;
+            font-size: var(--font-base);
+        }
+
+        .search-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-button:hover {
+            background-color: var(--primary-700);
+        }
+
+        /* User actions */
+        .nav-actions {
+            display: flex;
+            gap: var(--spacing-4);
+            align-items: center;
+        }
+
+        .action-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            position: relative;
+            padding: var(--spacing-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .action-button:hover {
+            background-color: var(--bg-soft);
+        }
+
+        .action-button .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            font-size: var(--font-sm);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Accessibility button */
+        .accessibility-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-3) var(--spacing-4);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .accessibility-button:hover {
+            background-color: var(--primary-700);
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            font-size: var(--font-xl);
+        }
+
+        /* Accessibility panel */
+        .accessibility-panel {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 380px;
+            height: 100vh;
+            background-color: var(--surface);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: var(--spacing-6);
+            overflow-y: auto;
+            transition: right 0.3s ease;
+        }
+
+        .accessibility-panel.open {
+            right: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-6);
+            padding-bottom: var(--spacing-4);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: var(--font-xl);
+            font-weight: 600;
+        }
+
+        .close-panel {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: var(--font-xl);
+            color: var(--muted);
+        }
+
+        .panel-section {
+            margin-bottom: var(--spacing-6);
+        }
+
+        .panel-section-title {
+            font-size: var(--font-lg);
+            margin-bottom: var(--spacing-4);
+            color: var(--primary);
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-4);
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-label {
+            font-weight: 500;
+            min-width: 120px;
+        }
+
+        .option-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+        }
+
+        .font-size-btn {
+            padding: var(--spacing-2) var(--spacing-3);
+            border: 1px solid var(--border);
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+            min-width: 40px;
+        }
+
+        .font-size-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .contrast-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid var(--border);
+        }
+
+        .contrast-option.active {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--muted);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .layout-select {
+            padding: var(--spacing-2) var(--spacing-3);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: var(--surface);
+            color: var(--text);
+            min-width: 120px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Product grid for demonstration */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--grid-gap);
+            margin: var(--spacing-6) 0;
+            padding: 0 var(--spacing-4);
+        }
+
+        .product-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--surface);
+            transition: transform 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-image {
+            background-color: var(--bg-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: var(--spacing-4);
+        }
+
+        .product-title {
+            font-size: var(--font-lg);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: var(--font-lg);
+        }
+
+        /* High contrast mode */
+        body.high-contrast {
+            --text: #000000;
+            --surface: #ffffff;
+            --border: #000000;
+            --bg-soft: #f0f0f0;
+            --muted: #444444;
+        }
+
+        body.high-contrast .nav-link:after {
+            background-color: #000000;
+        }
+
+        /* Dark mode */
+        body.dark-mode {
+            --text: #ffffff;
+            --surface: #1a1a1a;
+            --border: #444444;
+            --bg-soft: #2d2d2d;
+            --muted: #aaaaaa;
+            --shadow: 0 10px 30px rgba(0,0,0,.3);
+        }
+
+        /* Dyslexia-friendly font */
+        body.dyslexia-mode {
+            font-family: 'Comic Sans MS', 'Comic Sans', cursive;
+        }
+
+        /* Large cursor mode */
+        body.large-cursors button,
+        body.large-cursors a {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%23000000"/></svg>') 12 12, auto;
+        }
+
+        /* Reduced motion */
+        body.reduce-motion * {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
+
+        /* Link highlighting */
+        body.link-highlight a {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+        }
+
+        /* Product details dialog */
+        .product-dialog { border: 0; border-radius: 16px; width: min(1000px, 96vw); }
+        .product-dialog::backdrop { background: rgba(0,0,0,0.45); }
+        .product-dialog-content { position: relative; background: var(--surface); border-radius: 16px; padding: 0; }
+        .close-dialog { position:absolute; top:8px; right:12px; background:none; border:0; font-size:1.5rem; color: var(--muted); cursor:pointer; }
+        .pd-layout { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+        .pd-gallery img { width: 100%; border-radius: 8px; }
+        .pd-gallery .thumbs { display:grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
+        .product-tags { display:flex; flex-wrap:wrap; gap:6px; }
+        .tag-chip { display:inline-block; border-radius:999px; padding:4px 10px; background: rgba(68,187,164,.12); border:1px solid rgba(68,187,164,.25); font-size: .9em; }
+        .product-meta { display:flex; flex-wrap:wrap; gap:8px; }
+
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .nav-menu {
+                gap: var(--spacing-4);
+            }
+            
+            .nav-search {
+                max-width: 300px;
+            }
+
+            :root {
+                --grid-columns: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-main {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-button {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--surface);
+                padding: var(--spacing-4);
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-menu.open {
+                display: flex;
+            }
+            
+            .nav-search {
+                order: 3;
+                max-width: 100%;
+                margin: var(--spacing-4) 0 0 0;
+                width: 100%;
+            }
+            
+            .accessibility-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            :root {
+                --grid-columns: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: var(--font-lg);
+            }
+
+            .logo-area {
+                min-width: auto;
+            }
+
+            :root {
+                --grid-columns: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="product.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/theme.css">
+  <script src="shared/ui.js"></script>
+  <script src="shared/seed.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="nav-container" aria-label="Main navigation">
+        <div class="nav-wrapper">
+            <div class="nav-main">
+                <!-- Logo area - now more flexible -->
+                <div class="logo-area">
+                    <a href="Home_page.html" class="logo-container">
+                        <div class="logo-image">
+                            <!-- Replace with any logo image -->
+                            <img src="logo.png" alt="Platform logo" height="50px">
+                        </div>
+                        <div class="logo-text">AIDIFY</div>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="nav-search">
+                    <form class="search-form" role="search">
+                        <input type="text" class="search-input" placeholder="Search products..." aria-label="Search products">
+                        <button type="submit" class="search-button" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                                <button class="mobile-menu-button" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Main navigation menu -->
+                <ul class="nav-menu">
+                    <li><a href="Home_page.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="Product.html" class="nav-link" data-i18n="nav.products">Products</a></li>
+                    <li><a href="Categories.html" class="nav-link" data-i18n="nav.categories">Categories</a></li>
+                                                        </ul>
+
+                <!-- Search bar moved to left -->
+
+                <!-- User actions -->
+                <div class="nav-actions" style="margin-left: var(--spacing-6);">
+                    <a href="ContactPage.html" class="action-button" aria-label="Contact support">
+                        <i class="fas fa-headset"></i>
+                    </a>
+                    <button class="action-button lang-switch" aria-haspopup="true" aria-expanded="false" title="Language">
+                      <i class="fas fa-globe"></i>
+                      <span class="lang-badge" style="margin-left:4px; font-weight:700;">EN</span>
+                    </button>
+                    <div class="lang-menu" hidden style="position:absolute; right:140px; top:60px; background:#fff; border:1px solid var(--border); border-radius:8px; box-shadow: var(--shadow); padding:6px 0; min-width:120px; z-index:1000;">
+                      <button class="action-button" data-lang="EN" style="width:100%; justify-content:flex-start; padding:8px 12px;">EN — English</button>
+                      <button class="action-button" data-lang="FR" style="width:100%; justify-content:flex-start; padding:8px 12px;">FR — Français</button>
+                    </div>
+                    <a href="userprofile.html" class="action-button" aria-label="User profile">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="Wishlist.html" class="action-button" aria-label="Wishlist" id="wishlistAction">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistBadge">0</span>
+                    </a>
+                    <a href="Cart.html" class="action-button" aria-label="Shopping cart" id="cartAction">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                    </a>
+                    <button class="accessibility-button" id="accessibility-toggle">
+                        <i class="fas fa-universal-access"></i>
+                        <span data-i18n="nav.accessibility">Accessibility</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Accessibility Panel -->
+    <div class="accessibility-panel" id="accessibility-panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Accessibility Settings</h2>
+            <button class="close-panel" aria-label="Close panel">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="panel-section">
+            <h3 class="panel-section-title">Text & Font</h3>
+            <div class="option-group">
+                <div class="option-row">
+                    <span class="option-label">Font Size</span>
+                    <div class="option-controls">
+                        <button class="font-size-btn" data-size="sm">A-</button>
+                        <button class="font-size-btn active" data-size="base">A</button>
+                        <button class="font-size-btn" data-size="lg">A+</button>
+                        <button class="font-size-btn" data-size="xl">A++</button>
+                    </div>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Dyslexia Font</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dyslexia-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Read Scope</span>
+                    <select class="layout-select" id="tts-scope">
+                        <option value="main">Main content</option>
+                        <option value="page">Entire page</option>
+                        <option value="selection">Selected text</option>
+                    </select>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Auto-read on Load</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="tts-auto-read">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Text-to-Speech</span>
+                    <div class="option-controls">
+                        <button class="font-size-btn" id="tts-play" aria-label="Start reading">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="font-size-btn" id="tts-pause" aria-label="Pause or resume reading">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="font-size-btn" id="tts-stop" aria-label="Stop reading">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-section">
+            <h3 class="panel-section-title">Color & Contrast</h3>
+            <div class="option-group">
+                <div class="option-row">
+                    <span class="option-label">High Contrast</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="high-contrast-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Dark Mode</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dark-mode-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Link Highlighting</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="link-highlight-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-section">
+            <h3 class="panel-section-title">Layout & Interaction</h3>
+            <div class="option-group">
+                <div class="option-row">
+                    <span class="option-label">Grid Layout</span>
+                    <select class="layout-select" id="layout-select">
+                        <option value="4">4 Columns</option>
+                        <option value="3">3 Columns</option>
+                        <option value="2">2 Columns</option>
+                        <option value="1">1 Column</option>
+                    </select>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Large Cursors</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="large-cursors-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="option-row">
+                    <span class="option-label">Reduce Motion</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="reduce-motion-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-section">
+            <button class="accessibility-button" id="reset-settings" style="width: 100%;">
+                <i class="fas fa-redo"></i>
+                Reset to Default Settings
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <main class="page-wrap">
+        <header class="page-header">
+            <p class="eyebrow">Shop</p>
+            <h1>All products</h1>
+            <p>Browse everything on AIDIFY. Use the search bar to find something specific, or tap a product for details. Need larger text, dark mode or read-aloud? Open <strong>Accessibility</strong> in the top bar.</p>
+        </header>
+        <div id="searchStatus" class="search-status" role="status" aria-live="polite" hidden></div>
+        <h2 class="visually-hidden">Product list</h2>
+        <div class="products-grid" id="productGrid"></div>
+        <div id="emptyProducts" class="empty-state" style="display:none;">
+            <div class="empty-state__icon" aria-hidden="true">🔎</div>
+            <h2>No products found</h2>
+            <p>Try a different search, or browse by category.</p>
+            <a class="btn-primary-link" href="Categories.html">Browse categories</a>
+        </div>
+
+        <dialog id="productDialog" class="product-dialog">
+            <form method="dialog" class="product-dialog-content">
+                <button class="close-dialog" aria-label="Close">×</button>
+                <div class="pd-layout">
+                    <div class="pd-gallery">
+                        <img id="dlgMainImg" alt="Product image">
+                        <div class="thumbs" id="dlgThumbs"></div>
+                    </div>
+                    <div class="pd-info">
+                        <h2 id="dlgTitle">Title</h2>
+                        <div id="dlgPrice" class="product-price"></div>
+                        <div id="dlgCategory" class="product-category" style="color: var(--muted)"></div>
+                        <div id="dlgMeta" class="product-meta" style="margin-top: .5rem;"></div>
+                        <div id="dlgTags" class="product-tags" style="margin-top:.5rem;"></div>
+                        <p id="dlgDesc" style="margin-top:1rem;"></p>
+                        <div id="dlgSpecs" style="margin-top:1rem;"></div>
+                        <div style="display:flex; gap:.5rem; margin-top:1rem;">
+                            <button type="button" id="dlgAddCart" style="background: var(--primary); color:#fff; border:0; border-radius:8px; padding:10px 14px; cursor:pointer;">Add to cart</button>
+                            <button type="button" id="dlgBuyNow" style="background: var(--accent); color:#000; border:0; border-radius:8px; padding:10px 14px; cursor:pointer;">Buy now</button>
+                            <button type="button" id="dlgWishlist" style="background: transparent; color: var(--primary); border:2px solid var(--primary); border-radius:8px; padding:10px 14px; cursor:pointer;">Add to wishlist</button>
+                        </div>
+                        <details class="mt">
+                          <summary data-i18n="product.message_seller">Message the seller</summary>
+                          <form id="msgSellerForm" class="row gap-sm mt-sm">
+                            <input id="buyerName" data-i18n-placeholder="product.message.name" placeholder="Your name" required />
+                            <input id="buyerMsg" data-i18n-placeholder="product.message.body" placeholder="Write a message…" required />
+                            <button type="submit" class="ghost-btn">Send</button>
+                          </form>
+                        </details>
+                    </div>
+                </div>
+                <section style="padding: 0 16px 16px;">
+                    <h3 data-i18n="product.related">Related products</h3>
+                    <div id="dlgRelatedGrid" class="products-grid" style="--grid-columns:3"></div>
+                </section>
+            </form>
+        </dialog>
+    </main>
+
+    <script src="accessibility-manager.js"></script>
+    <script src="shared/navbar.js"></script>
+    <script src="product.js"></script>
+    <script src="i18n.js"></script>
+  <script src="shared/cart.js"></script>
+  <script src="shared/footer.js"></script>
+</body>
+</html>

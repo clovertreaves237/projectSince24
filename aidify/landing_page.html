@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDIFY - Personalized & Accessible E-commerce Platform</title>
+    <meta name="description" content="Join AIDIFY - the inclusive e-commerce platform where buyers and sellers of all abilities can connect, transact, and thrive. Experience e-commerce without barriers.">
+    <link rel="stylesheet" href="landingpage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/theme.css">
+  <script src="shared/ui.js"></script>
+  <script src="shared/seed.js"></script>
+</head>
+<body>
+    <!-- Pre-signup Banner -->
+    <div class="pre-signup-banner" aria-label="Special offer">
+        🎉 Join AIDIFY today! Get 20% off your first purchase - Limited time offer!
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header" role="banner">
+        <nav class="nav container landing-nav" aria-label="Main navigation">
+            <a href="landing_page.html" class="logo-container" aria-label="AIDIFY home">
+                <img src="logo.png" alt="" width="40" height="40">
+                <span class="landing-brand">AIDIFY</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                <li><a href="#categories" data-i18n="nav.categories">Categories</a></li>
+                <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+                <li><a href="About.html" data-i18n="nav.about">About</a></li>
+            </ul>
+            <div class="landing-actions">
+                <div class="lang-wrap" style="position:relative; display:inline-flex;">
+                  <button class="lang-switch" aria-haspopup="true" aria-expanded="false" title="Language">
+                    🌐 <span class="lang-badge">EN</span>
+                  </button>
+                  <div class="lang-menu" hidden>
+                    <button data-lang="EN">EN — English</button>
+                    <button data-lang="FR">FR — Français</button>
+                  </div>
+                </div>
+                <a href="setupstore.html" class="landing-link">Sell on AIDIFY</a>
+                <a href="Home_page.html" class="landing-cta">Shop now →</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Discount Banner -->
+    <div class="discount-banner" id="discountBanner" aria-label="Flash sale">
+        ⚡ Flash Sale: Up to 50% OFF on Electronics! Ends in <span id="countdown">24:00:00</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-label="Hero section">
+        <div class="container hero-content">
+            <div class="points-display" aria-label="20,000 products available">
+                <span class="points-icon" aria-hidden="true">♿</span>
+                <span>20,000+ Accessible Products</span>
+            </div>
+            <h1>Shop and Sell in a Marketplace Designed for <span class="highlight">Everyone</span></h1>
+            <p>Join our inclusive platform where buyers and sellers of all abilities can connect, transact, and thrive. Experience e-commerce without barriers.</p>
+            <div class="hero-buttons">
+<button class="btn btn-primary" onclick="window.location.href='Home_page.html'" aria-label="Start shopping">
+                    🛍️ Start Shopping
+                </button>
+<a href="setupstore.html" class="btn btn-secondary">
+                    🏪 Open Your Store
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-stack">
+                <img src="buyer-browsing-store.webp" alt="Happy customer with disability browsing products on an accessible interface" width="400" height="300">
+                <img src="seller.webp" alt="Entrepreneur with mobility aid managing their online store inventory" width="400" height="300">
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats" aria-label="Platform statistics">
+        <div class="container stats-container">
+            <div class="stat-item floating">
+                <span class="stat-number" data-target="1000">0</span>
+                <span class="stat-label">Active Users</span>
+            </div>
+            <div class="stat-item floating">
+                <span class="stat-number" data-target="20000">0</span>
+                <span class="stat-label">Products Available</span>
+            </div>
+            <div class="stat-item floating">
+                <span class="stat-number" data-target="10">0</span>
+                <span class="stat-label">Countries Served</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features" aria-label="Platform features">
+        <div class="container">
+            <h2 class="section-title">How AIDIFY Works</h2>
+            <div class="features-grid">
+                <div class="feature-card floating">
+                    <div class="feature-image buyer-visual">
+                        <div class="visual-content">
+                            <div class="visual-icon">
+                                <img src="buyer.png" alt="Buyer icon" width="200" height="150">
+                            </div>
+                            <h4>Browse & Discover</h4>
+                            <p>AI-powered recommendations</p>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>For Buyers 🛒</h3>
+                        <p>Experience personalized shopping with our intelligent platform. Browse thousands of products, get tailored recommendations, enjoy secure payments, and benefit from accessibility features designed for everyone.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card floating">
+                    <div class="feature-image seller-visual">
+                        <div class="visual-content">
+                            <div class="visual-icon">
+                                <img src="seller.png" alt="Seller icon" width="200" height="150">
+                            </div>
+                            <h4>Manage & Grow</h4>
+                            <p>Complete store management</p>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <h3>For Sellers 📊</h3>
+                        <p>Launch your online business with powerful tools. Manage inventory, track analytics, process orders, and reach customers across multiple countries with our comprehensive seller dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories" aria-label="Product categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-tile" onclick="navigateToCategory('electronics')" role="button" tabindex="0">
+                    <div class="category-icon">📱</div>
+                    <div class="category-title">Electronics</div>
+                    <div class="category-count">5,200+ products</div>
+                </div>
+                <div class="category-tile" onclick="navigateToCategory('fashion')" role="button" tabindex="0">
+                    <div class="category-icon">👗</div>
+                    <div class="category-title">Fashion</div>
+                    <div class="category-count">8,500+ products</div>
+                </div>
+                <div class="category-tile" onclick="navigateToCategory('home')" role="button" tabindex="0">
+                    <div class="category-icon">🏠</div>
+                    <div class="category-title">Home & Living</div>
+                    <div class="category-count">3,200+ products</div>
+                </div>
+                <div class="category-tile" onclick="navigateToCategory('beauty')" role="button" tabindex="0">
+                    <div class="category-icon">💄</div>
+                    <div class="category-title">Beauty</div>
+                    <div class="category-count">2,100+ products</div>
+                </div>
+                <div class="category-tile" onclick="navigateToCategory('sports')" role="button" tabindex="0">
+                    <div class="category-icon">⚽</div>
+                    <div class="category-title">Sports</div>
+                    <div class="category-count">1,800+ products</div>
+                </div>
+                <div class="category-tile" onclick="navigateToCategory('books')" role="button" tabindex="0">
+                    <div class="category-icon">📚</div>
+                    <div class="category-title">Books</div>
+                    <div class="category-count">900+ products</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials" aria-label="Customer testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Community Says</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-avatar">MK</div>
+                    <p class="testimonial-text">AIDIFY revolutionized my business! I went from selling locally to reaching customers in 5 different countries. The platform is so user-friendly and the support team is amazing.</p>
+                    <div class="testimonial-author">Marie Kouam</div>
+                    <div class="testimonial-role">Fashion Boutique Owner, Cameroon</div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-avatar">JN</div>
+                    <p class="testimonial-text">As someone with visual impairments, I appreciate how accessible AIDIFY is. The voice navigation and screen reader compatibility make shopping a breeze. Plus, the deals are fantastic!</p>
+                    <div class="testimonial-author">Jean Ngameni</div>
+                    <div class="testimonial-role">Regular Customer, Douala</div>
+                </div>
+
+                <div class="testimonial">
+                    <div class="testimonial-avatar">SF</div>
+                    <p class="testimonial-text">The personalized recommendations are spot-on! I discovered so many amazing local artisans through AIDIFY. It's more than shopping - it's supporting our communities.</p>
+                    <div class="testimonial-author">Sarah Fomo</div>
+                    <div class="testimonial-role">Art Collector, Yaoundé</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-signup Modal -->
+    <div id="signupModal" class="modal" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <button class="close" onclick="closeSignup()" aria-label="Close modal">&times;</button>
+            <h2>Pre-Sign Up</h2>
+            <p>Join AIDIFY today and enjoy exclusive benefits!</p>
+            <form id="signupForm">
+                <input type="text" placeholder="Full Name" required aria-label="Full name">
+                <input type="email" placeholder="Email Address" required aria-label="Email address">
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+<!-- Bottom Signup Banner -->
+    <div class="bottom-signup-banner" aria-label="Mobile app promotion">
+        📱 Download our mobile app for exclusive deals and faster shopping!
+    </div>
+<script src="accessibility-manager.js"></script>
+<script src="shared/cart.js"></script>
+    <script src="landing_page.js"></script>
+<script src="i18n.js"></script>
+  <script src="shared/footer.js"></script>
+</body>
+</html>

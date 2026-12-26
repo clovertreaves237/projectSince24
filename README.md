@@ -8,6 +8,7 @@ A collection of projects. Each project lives in its own folder with its own READ
 |---|---|---|---|
 | Taxica | [`taxica/`](taxica/) | Cab booking website | Front end complete; backend not started |
 | Weavonix Textile | [`weavonix-textile/`](weavonix-textile/) | Online textile store | Working site; real prices and some content still to come |
+| AIDIFY | [`aidify/`](aidify/) | Accessible multi-vendor marketplace | Working front-end prototype; backend not started |
 
 ---
 
@@ -40,6 +41,23 @@ An online store for Weavonix Textile (Molyko, Buea, South West Region, Cameroon)
 Not done yet: real accounts (Login/Register are design only), online payment, real prices (the shop shows sample prices) and a few texts and photos.
 
 To run it: open `weavonix-textile/index.html` in a browser. To put it online, use Netlify with base directory `weavonix-textile` (no build command); steps are in [`weavonix-textile/docs/DEPLOY-NETLIFY.md`](weavonix-textile/docs/DEPLOY-NETLIFY.md). Full details are in [`weavonix-textile/README.md`](weavonix-textile/README.md), with an [owner’s guide](weavonix-textile/docs/OWNER-GUIDE.md) and a [developer guide](weavonix-textile/docs/DEVELOPER.md).
+
+---
+
+### AIDIFY: personalised & accessible marketplace
+**Folder:** [`aidify/`](aidify/) · **Tech:** plain HTML/CSS/JavaScript (no frameworks, no build step), browser `localStorage`
+
+An inclusive marketplace where buyers and sellers of all abilities can shop and sell without barriers:
+- Shop with ranked search, categories with filter chips, product details, likes, wishlist, cart and checkout.
+- An Accessibility panel on every page: text size, dyslexia-friendly font, text-to-speech, high contrast, dark mode, link highlighting, grid columns, large cursors and reduced motion. Settings carry across pages and visits.
+- Sellers set up a store and manage products, orders and messages from a seller dashboard; published products appear in the shop immediately.
+- English / French interface, keyboard-friendly navigation, and toast notifications announced to screen readers.
+- A demo catalogue (18 products) is added on first visit so the store is never empty.
+
+No backend yet: there are no real accounts or payments, and data is saved in each visitor's browser.
+[`aidify/about_project.md`](aidify/about_project.md) explains the vision, and [`aidify/docs/`](aidify/docs/) covers the architecture, data model and accessibility.
+
+To run it: serve the `aidify/` folder with any static server (e.g. `cd aidify && npx http-server . -p 5501`) or VS Code Live Server. To put it online, use Netlify with base directory `aidify` (no build command); steps are in [`aidify/docs/DEPLOY-NETLIFY.md`](aidify/docs/DEPLOY-NETLIFY.md). Full details are in [`aidify/README.md`](aidify/README.md).
 
 ---
 

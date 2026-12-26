@@ -1,0 +1,58 @@
+# =========================================================
+# Netlify settings for AIDIFY
+#
+# In the Netlify dashboard set "Base directory" to:  aidify
+# (this file lives there, and every path below is relative to it).
+# The site is plain HTML/CSS/JS, so there is no build command.
+# =========================================================
+
+[build]
+  publish = "."
+  command = ""
+  # The repository holds several projects. With "aidify" as the base directory,
+  # Netlify skips a deploy when nothing inside this folder changed.
+
+# Open the landing page at the site root (index.html also forwards there, as a fallback)
+[[redirects]]
+  from = "/"
+  to = "/landing_page.html"
+  status = 301
+
+# Old file names that may still be bookmarked or linked
+[[redirects]]
+  from = "/ABOUT.HTML"
+  to = "/About.html"
+  status = 301
+[[redirects]]
+  from = "/mesage.html"
+  to = "/Messages.html"
+  status = 301
+
+# Basic security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=(), payment=()"
+
+# Keep the seller dashboard and setup pages out of search engines
+[[headers]]
+  for = "/sellersStore.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/setupstore.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Images rarely change: let browsers cache them for a week
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

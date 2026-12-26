@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+
+# Dependencies & local tooling (none required, but keep them out if used)
+node_modules/
+.lighthouseci/
+
+# Logs
+*.log
